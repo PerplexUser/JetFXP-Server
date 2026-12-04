@@ -1,0 +1,10 @@
+[
+  {
+    "filename": "nsis_3.13-1_amd64.deb",
+    "sha256": "12a93aea3d2ee7f54c6c6449cc0b72ed7fbf7de8f53b639974a0a983175c5f06"
+  },
+  {
+    "filename": "nsis-common_3.13-1_all.deb",
+    "sha256": "5d66cf54a09214dd7874a038a94af42894066d1fb136d662619528b0c7ed1c8c"
+  }
+]

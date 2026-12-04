@@ -1,0 +1,168 @@
+JetFXP-Server
+Anforderungsanalyse · Version 1.0
+Auftraggeber und Rechteinhaber: Michael Lappenbusch · www.perplex.click
+Stand: 12. November 2026 · Entwurf zur Freigabe
+Zielrelease: 1.0.0 · Windows 11 x64 · MIT-Lizenz
+1. Management Summary
+JetFXP-Server soll ein kompakter, lokal verwaltbarer Windows-Dateiserver für Privatanwender werden. Vorbild ist die Bedienlogik von Serv-U aus den frühen 2000er-Jahren: Server starten, Verzeichnis freigeben, Benutzer und Rechte einstellen, laufende Transfers beobachten. Die visuelle Referenz ist JetFXP 1.0.3. Das Produkt ist der eigenständige Server für diesen Client, funktioniert aber auch mit standardkonformen Drittclients.
+Das Projekt verbindet die Einfachheit eines Home-FTP-Servers mit moderner Transportverschlüsselung und sicheren Standardeinstellungen. Es benötigt weder Cloudkonto, Browserverwaltung, Datenbankserver noch Enterprise-MFT-Infrastruktur. Ein lokaler Einzelserver genügt; eine Serverinstanz kann mehrere Benutzer und Gruppen verwalten.
+Erfolgskriterium: Ein privater Anwender kann in wenigen Minuten einen lokalen, passwortgeschützten Server einrichten, mit JetFXP verbinden und Dateien übertragen. Er kann bewusst auf einen anonymen Pub umstellen, sichere Protokolle aktivieren, FXP freigeben und einen Hintergrundstart konfigurieren. Dieselben Einstellungen gelten konsistent über alle Protokolle.
+2. Kontext und Abgrenzung
+Beteiligte
+Bedarf
+Betreiber / Administrator
+Einfache lokale Einrichtung, volle Kontrolle, sichere Freigaben, Diagnose und Autostart
+Gast / Pub-Benutzer
+Anonymer Download ohne eigenes Benutzerkonto; Upload nur explizit erlaubt
+Registrierter Benutzer
+Login, persönliches oder gemeinsames Home-Verzeichnis, zugewiesene Rechte
+JetFXP und Drittclients
+Standardkonforme Transfers, Verzeichnisnavigation, Rückmeldungen, Resume und FXP
+Entwickler / Codex
+Implementierbare Vorgaben, klare Abnahme, reproduzierbare Builds und transparente Lizenzierung
+ 
+Nicht Bestandteil von 1.0: Webclient, HTTP-Dateifreigaben, Multi-Tenant-Domains, AD/LDAP, Cloudspeicher, Cluster, Enterprise-Workflows, Remote-Administration, Linux-/macOS-Server-GUI, SCP, SSH-Shell und integrierter FTP-Client. Keine Serv-U-Binärdateien, Marken, proprietären Assets oder Konfigurationsmigration. Eine lokale CLI zur Diagnose ist optional; die GUI ist die primäre Administration.
+3. Anforderungen und Prioritäten
+MUSS: abnahmepflichtig für 1.0. SOLL: angestrebte Erweiterung; Abweichung dokumentieren. KANN: späterer Ausbau. Die folgenden IDs sind verbindliche Referenzen im Pflichtenheft. Die gewünschte Kombination aus FTP/FTPS/SFTP/FXP ist kein späteres optionales Feature.
+
+Anforderungen an Funktionen
+ID / Prio
+Anforderung und Nutzen
+F-01 MUSS
+Server starten/stoppen, Status je Listener, Fehler verständlich anzeigen; Betrieb unabhängig von geöffnetem Verwaltungsfenster.
+F-02 MUSS
+FTP (21), explizites FTPS (21), implizites FTPS (990), SFTP (22); Ports und Listener individuell einstellbar, gleichzeitig nutzbar.
+F-03 MUSS
+IPv4 und IPv6, frei wählbare lokale Bind-Adressen, passives und aktives FTP, EPSV/EPRT, konfigurierbarer passiver Portbereich und externe IPv4-Adresse für NAT.
+F-04 MUSS
+Direktes FXP als Quelle und Ziel für klassisches FTP; globaler Schalter, Freigabe je Konto/Gruppe, explizite Peer-IP-/Portregeln. Standard aus. JetFXP 1.0.3 ist Referenz.
+F-05 MUSS
+Public-Modus (anonymous/ftp) ohne individuelles Passwort; Private-Modus mit eigenen Accounts; gemischter Modus. Pub standardmäßig nur Lesen, niemals SFTP-anonym.
+F-06 MUSS
+Benutzer erstellen, bearbeiten, deaktivieren, kopieren, löschen, Passwort zurücksetzen; optional SSH-Public-Keys je Konto; keine Windows-Benutzerkonten erforderlich.
+F-07 MUSS
+Gruppen mit gemeinsamen Regeln; Home-Verzeichnis, Root-Isolation, virtuelle Verzeichnisse/ACLs und wirksame Rechtevorschau pro Benutzer.
+F-08 MUSS
+Verzeichnisse auflisten, Dateien hoch-/herunterladen, umbenennen/löschen, Ordner erstellen/löschen; getrennte Rechte, Resume, Dateien >4 GiB, Unicode, Leerzeichen.
+F-09 MUSS
+Live-Aktivität: Sitzungen, Benutzer, Protokoll, IP, Laufzeit, Pfad, Transferrichtung, Bytes, Geschwindigkeit; Sitzungen trennen, Transfer abbrechen.
+F-10 MUSS
+Protokollierung mit Filter, Export, Rotation; Passwörter, Schlüssel und sensitive Auth-Daten nie protokollieren.
+F-11 MUSS
+Verbindungsgrenzen global/pro IP/pro Benutzer, Idle- und Transfer-Timeouts, Bandbreitenlimits, Speicherquotas, Login-Schutz, IP-Allow-/Deny-Regeln.
+F-12 MUSS
+TLS-Zertifikate und SSH-Hostschlüssel erzeugen/importieren, Fingerprints anzeigen, dauerhafte Identität, Schlüsselwechsel bewusst bestätigen.
+F-13 MUSS
+Installierbares Setup und portable x64-ZIP-Version; keine .NET-Vorinstallation beim Endnutzer; klare Datenverzeichnisse.
+F-14 MUSS
+Optionaler Start vor Windows-Anmeldung (Dienst, installiert) bzw. bei Anmeldung (portable), deaktivierbar; Tray und GUI schließen ohne Serverstopp; explizites Beenden.
+F-15 MUSS
+Lokale Konfiguration persistent und versioniert; Sicherung, Wiederherstellung, Import/Export, verständliche Validierung und atomare Änderungen.
+F-16 MUSS
+JetFXP-Design, englische Oberfläche, Versionsanzeige, Autor, klickbarer Copyrightlink, MIT und Third-party notices.
+F-17 SOLL
+Hash-Abfrage (SHA-256 für FTP), Zeitstempel setzen, Willkommensbanner, optionale Dateioperationen mit CHMOD-Kompatibilität gemäß Windows-Grenzen.
+F-18 MUSS
+Bedienbarer Ersteinrichtungsassistent und Hilfe zu Windows-Firewall, Router/NAT, IPv6 und Testverbindung. Keine automatische öffentliche Freigabe.
+ 
+
+Qualitätsanforderungen, Sicherheitsziele
+ID / Prio
+Messbares Ziel (Vorschlag für Abnahme)
+Q-01 MUSS
+Windows 11 x64, Standardbenutzer für portable Nutzung; Adminrechte nur für Installation, Dienst, Firewall und ausgewählte privilegierte Änderungen.
+Q-02 MUSS
+Auf Referenz-VM (4 vCPU, 8 GiB RAM, SSD) Serverstart ≤ 5 s, GUI reagiert auf lokale Bedienung ≤ 250 ms bei typischer Last; 10 parallele Transfers ohne Absturz.
+Q-03 MUSS
+Leerlauf: kombinierter Working Set GUI + Engine ≤ 180 MiB nach 2 min, Hintergrundengine ohne GUI ≤ 80 MiB; bei 10 Transfers ≤ 350 MiB; Messmethode im Pflichtenheft. Keine feste Begrenzung der Dateigröße durch RAM.
+Q-04 MUSS
+Passwörter als gesalzene KDF-Hashes; verschlüsselte private Schlüssel mit restriktiven Windows-ACLs; keine Klartext-Passwortdatei, keine Shell/Exec/Forwarding über SFTP.
+Q-05 MUSS
+Verzeichnisgrenzen gelten auch für Traversal, absolute Pfade, Windows-Gerätenamen, ADS, Reparse Points, Junctions und Race Conditions. Fail closed, Protokoll-unabhängig.
+Q-06 MUSS
+Sichere Defaults: nicht laufend bis Einrichtung bestätigt, Loopback-Bind, keine anonyme Anmeldung, kein FXP, keine Firewallöffnung, sichere Transportwahl; Warnung bei Klartext-FTP.
+Q-07 MUSS
+Kein Verlust der Konfiguration bei Prozessabbruch; verständliche Fehlermeldung bei beschädigter Datei, Backup/Restore. Teiltransfers bleiben erkennbar und dürfen nicht als erfolgreich gemeldet werden.
+Q-08 MUSS
+Dokumentierter, automatisierter Build, reproduzierbar gepinnte Abhängigkeiten, Tests, Lizenznachweise, SHA-256-Prüfsummen und echtes natives Windows-Abnahmeprotokoll.
+Q-09 MUSS
+Per-Monitor-DPI, Tastaturbedienung, sichtbarer Fokus, textliche Statusanzeigen, skalierbare Splitter; keine dauerhafte Erhöhung der GUI-Rechte.
+Q-10 MUSS
+Keine Telemetrie oder Cloudpflicht; keine Datenübertragung außer vom Betreiber konfigurierten Datei-/Netzwerkverbindungen und bewusst geöffneten Webseiten.
+Q-11 MUSS
+Keine erfundenen Testergebnisse; fehlende native Windows- oder Netzwerkprüfungen explizit als offen ausweisen und Release sperren, wenn MUSS nicht nachgewiesen ist.
+Q-12 SOLL
+Paketgröße je Windows-Distribution ≤ 100 MiB (komprimiert); einfache Deinstallation und Upgrade ohne Datenverlust.
+ 
+4. Zentrale Nutzungsszenarien
+UC-01 Privatserver: Betreiber wählt einen Ordner, legt Benutzer und Passwort an, aktiviert SFTP, startet und verbindet JetFXP über localhost. Ergebnis: Verzeichnisliste und Transfer funktionieren.
+UC-02 Pub: Betreiber aktiviert anonymous, gibt einen Ordner lesend frei und bestätigt die Klartextwarnung bei FTP. Gast kann herunterladen, aber nicht hochladen, löschen oder aus dem Root entkommen.
+UC-03 FXP: Betreiber aktiviert FXP für einen authentifizierten Benutzer und konkrete Partneradresse/-ports; JetFXP verbindet zwei FTP-Server und überträgt direkt. Deaktivierung verhindert Drittadressen erneut. Kein stiller Relay-Fallback.
+UC-04 Dauerbetrieb: Betreiber installiert den Dienst, aktiviert Bootstart, schließt GUI und meldet sich ab. Nach Neustart ist der Server ohne Login verfügbar; Benutzer kann den Dienst später über die GUI stoppen.
+UC-05 Heimnetz/Internet: Betreiber wählt LAN- oder benutzerdefinierte Bindung, prüft Firewall und bei IPv4 NAT die Weiterleitung; IPv6 wird separat über Firewall freigegeben. Fehlerdiagnose nennt betroffenen Listener oder Datenport.
+
+Designreferenz und Produktschnittstellen
+5. Quellenbefund: JetFXP 1.0.3
+
+Abbildung 1: Vom Auftraggeber bereitgestellte Originalansicht des Clients. Sie ist Designreferenz, keine Darstellung des noch nicht implementierten Servers.
+Der Windows-Client nutzt WinForms, native Menüs, ToolStrip, SplitContainer, tabellarische Listen und StatusStrip. Der About-Dialog zeigt den Autor oberhalb des Copyrightlinks. Artwork.cs definiert die Designpalette; Dialogs.cs setzt die Autorenzeile und den Link um. Der Server soll diese UI-Identität bewahren und die klassische Serv-U-Navigation (Server, Benutzer, Gruppen, Activity) adaptieren.
+Quelle im Quellarchiv (unter JetFXP/)
+Relevanter Befund
+global.json, Directory.Build.props, Desktop.csproj
+SDK 10.0.403, C# 14, .NET 10, win-x64, WinForms, PerMonitorV2
+src/JetFXP.Desktop/Artwork.cs, MainForm.cs, Dialogs.cs
+Farbpalette, Toolbar, Splitter, Statusleiste, About-Layout, englische UI
+src/JetFXP.Protocols.Ftp/FxpTransferService.cs
+Direkter FXP: zwei reine FTP-Sitzungen, IPv4 PASV/PORT, Peerprüfung, STOR/RETR und Abschlussantworten
+docs/ARCHITECTURE.md, docs/SECURITY.md
+Streaming, Staging/Resume, TLS 1.2, Hostkey-/Zertifikatsfingerprints
+docs/RELEASE_TEST_REPORT.txt
+5-GiB-Transfer dokumentiert; native Windows-UI-Abnahme des Clients noch offen
+JetFXP-v1.0.3-LICENSE.txt (separat und im Archiv)
+MIT, Copyright (c) 2026 Michael Lappenbusch
+ 
+Die mitgelieferte README enthält noch eine ältere Aussage, die Lizenz des Clients sei nicht gewählt. Die separate MIT-Lizenz und der ausdrückliche Auftrag sind maßgeblich für das neue Projekt; Codex soll die neue README konsistent mit MIT ausliefern. Die vorhandenen Clienttests sind Referenzevidenz, kein Nachweis für den neuen Server.
+
+Entscheidungen, Risiken und Freigabe
+6. Technische Vorentscheidungen
+Die folgenden Annahmen wurden zur Konkretisierung getroffen, nicht als bereits genehmigte Auftraggeberentscheidungen ausgegeben. Sie sind vor Implementierungsbeginn zu bestätigen oder im Pflichtenheft gezielt zu ändern.
+Entscheidung
+Begründung / Konsequenz
+Windows 11 x64, englische UI
+Passend zu JetFXP 1.0.3; Windows 10/ARM64/Übersetzungen nicht Teil der Abnahme.
+WinForms/.NET 10 GUI, separate Go-Engine
+Gleiche GUI wie Client; kleine native Engine mit echten FTP- und SSH-Serverbibliotheken. Zwei Toolchains statt reiner C#-Lösung; Architekturprobe ist Pflicht.
+Einzelserver mit Gruppen, keine Domains
+Erhält die klassische Serv-U-Bedienung ohne Enterprise-Komplexität.
+Pub nur FTP/FTPS; SFTP immer authentifiziert
+Verhindert anonymen SSH-Zugang. Gastupload ist bewusst opt-in.
+FXP in 1.0 nur klassisches FTP/IPv4 verpflichtend
+Entspricht dem vorhandenen JetFXP-Direct-FXP-Code. IPv6 gilt für reguläre FTP/FTPS/SFTP-Transfers; IPv6-FXP und TLS-FXP später separat evaluieren.
+Explizites und implizites FTPS
+Für Kompatibilität zum Client beide Varianten; TLS 1.2 und 1.3, kein SSL/TLS 1.0/1.1.
+Portables Autostartverhalten
+Anmeldung statt Boot; ein echter Windows-Dienst benötigt Registrierung und Adminrechte, widerspricht sonst der Portabilität.
+Keine automatische NTFS-CHMOD-Simulation
+Protokollrechte und Windows-ACLs getrennt; nicht unterstützte POSIX-Modes ehrlich ablehnen.
+ 
+7. Risiken und Gegenmaßnahmen
+Risiko
+Gegenmaßnahme / Release-Gate
+FTP-Bounce durch FXP
+Default aus, Peer- und Port-Allowlist, kein FXP für anonymous, Negativtests.
+Zugriff außerhalb des Freigabeordners
+Handle-/Root-basierte Dateizugriffe, Reparse- und Race-Tests, gemeinsame Rechteprüfung.
+Fehlende Server-Library-Funktion
+Phase 0: tatsächliche FTP/FTPS/SFTP- und FXP-Prototypen, Lizenzcheck; keine ungeprüften Library-Annahmen.
+Dienst hat andere Windows-Dateirechte
+Dedizierte niedrigprivilegierte Dienstidentität; Pfade mit effektiven Rechten prüfen; kein stiller LocalSystem-Fallback.
+Router, CGNAT, IPv6-Firewall
+Erklärende Diagnose; keine Garantie öffentlicher Erreichbarkeit; keine automatische UPnP-Öffnung.
+Unverschlüsseltes FTP und Pub
+Bewusste Aktivierung, Warnungen, sichere Alternative, minimale Rechte, Rate-Limits.
+Konfigurations- oder Datenverlust
+Atomare Speicherung, Backup, Konfliktschutz, dokumentierte Resume-/Teiltransfer-Semantik.
+ 
+8. Abnahme und nächster Schritt
+Das Pflichtenheft 1.0 ist die konkrete technische Umsetzung dieser Anforderungen. Abnahme erfolgt gegen jede MUSS-ID, mit Quellcode, automatisierten Tests und dokumentierter Windows-VM- sowie JetFXP-Interoperabilitätsprüfung. Vorgeschlagene Messgrenzen sind Projektziele und keine bereits erzielten Benchmarks. Die Freigabe dieses Dokuments startet die technische Machbarkeitsphase; ein stabiler 1.0-Release setzt die vollständige Erfüllung der MUSS-Anforderungen voraus.
+Freigabe: Auftraggeber: ____________________  Datum: ____________________
