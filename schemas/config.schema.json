@@ -1,0 +1,596 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "instanceId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+    },
+    "setupCompleted": {
+      "type": "boolean"
+    },
+    "mode": {
+      "enum": [
+        "Private",
+        "Public",
+        "Mixed"
+      ]
+    },
+    "listeners": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/listener"
+      }
+    },
+    "passiveRange": {
+      "$ref": "#/$defs/range"
+    },
+    "publicIPv4": {
+      "type": "string"
+    },
+    "lanCidrs": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "fxp": {
+      "$ref": "#/$defs/fxp"
+    },
+    "limits": {
+      "$ref": "#/$defs/limits"
+    },
+    "security": {
+      "$ref": "#/$defs/security"
+    },
+    "autoStart": {
+      "type": "boolean"
+    },
+    "users": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/user"
+      }
+    },
+    "groups": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "tlsIdentity": {
+      "type": "string"
+    },
+    "sshIdentity": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "revision",
+    "instanceId",
+    "setupCompleted",
+    "mode",
+    "listeners",
+    "passiveRange",
+    "publicIPv4",
+    "lanCidrs",
+    "fxp",
+    "limits",
+    "security",
+    "autoStart",
+    "users",
+    "groups",
+    "tlsIdentity",
+    "sshIdentity"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jetfxp:config:1",
+  "$defs": {
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "last": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        }
+      },
+      "required": [
+        "first",
+        "last"
+      ]
+    },
+    "ipAccess": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allow": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "deny": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "allow",
+        "deny"
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "inherit": {
+          "type": "boolean"
+        },
+        "rights": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "list": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            },
+            "traverse": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            },
+            "read": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            },
+            "write": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            },
+            "overwrite": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            },
+            "append": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            },
+            "rename": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            },
+            "delete": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            },
+            "createDirectory": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            },
+            "removeDirectory": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            },
+            "setTimestamps": {
+              "enum": [
+                "Allow",
+                "Deny",
+                "Inherit"
+              ]
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "path",
+        "inherit",
+        "rights"
+      ]
+    },
+    "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "virtualPath": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "physicalRoot": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "virtualPath",
+        "physicalRoot"
+      ]
+    },
+    "user": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+        },
+        "login": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "guest": {
+          "type": "boolean"
+        },
+        "passwordHash": {
+          "type": "string"
+        },
+        "authMode": {
+          "enum": [
+            "Password",
+            "Key",
+            "Either"
+          ]
+        },
+        "publicKeys": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "groupId": {
+          "type": "string"
+        },
+        "mounts": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/mount"
+          }
+        },
+        "rules": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        "protocols": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "Ftp",
+              "Ftps",
+              "Sftp"
+            ]
+          }
+        },
+        "fxp": {
+          "type": "boolean"
+        },
+        "maxSessions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "rateKiB": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quotaMiB": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ipAccess": {
+          "$ref": "#/$defs/ipAccess"
+        }
+      },
+      "required": [
+        "id",
+        "login",
+        "displayName",
+        "enabled",
+        "guest",
+        "authMode",
+        "publicKeys",
+        "groupId",
+        "mounts",
+        "rules",
+        "protocols",
+        "fxp",
+        "maxSessions",
+        "rateKiB",
+        "quotaMiB",
+        "ipAccess"
+      ]
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        "fxp": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "rules",
+        "fxp"
+      ]
+    },
+    "listener": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "Ftp",
+            "FtpsImplicit",
+            "Sftp"
+          ]
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "bind": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "string"
+          }
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "tlsMode": {
+          "enum": [
+            "Off",
+            "Optional",
+            "Required"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "port",
+        "bind",
+        "enabled",
+        "tlsMode"
+      ]
+    },
+    "fxp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "peers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "cidr": {
+                "type": "string"
+              },
+              "direction": {
+                "enum": [
+                  "Active",
+                  "Passive"
+                ]
+              },
+              "ports": {
+                "$ref": "#/$defs/range"
+              }
+            },
+            "required": [
+              "cidr",
+              "direction",
+              "ports"
+            ]
+          }
+        }
+      },
+      "required": [
+        "enabled",
+        "peers"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxSessions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "perIp": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "perUser": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "maxTransfers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "rateKiB": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1073741824
+        },
+        "idleSeconds": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 86400
+        },
+        "transferSeconds": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 3600
+        },
+        "stopSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        }
+      },
+      "required": [
+        "maxSessions",
+        "perIp",
+        "perUser",
+        "maxTransfers",
+        "rateKiB",
+        "idleSeconds",
+        "transferSeconds",
+        "stopSeconds"
+      ]
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ipAccess": {
+          "$ref": "#/$defs/ipAccess"
+        },
+        "loginAttempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "windowSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "banSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        }
+      },
+      "required": [
+        "ipAccess",
+        "loginAttempts",
+        "windowSeconds",
+        "banSeconds"
+      ]
+    }
+  },
+  "description": "Structural contract; engine additionally validates paths, CIDRs, policy, credentials, keys and cross-field constraints."
+}

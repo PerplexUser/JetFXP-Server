@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "method": {
+      "enum": [
+        "Handshake",
+        "GetStatus",
+        "GetConfig",
+        "ValidateConfig",
+        "ApplyConfig",
+        "Start",
+        "Stop",
+        "Restart",
+        "ListSessions",
+        "DisconnectSession",
+        "AbortTransfer",
+        "Poll",
+        "Backup",
+        "Restore",
+        "ResetPassword",
+        "GenerateIdentity",
+        "ImportIdentity",
+        "GetIdentity",
+        "EffectiveRights"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "method",
+    "payload"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jetfxp:ipc-request:1"
+}
