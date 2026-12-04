@@ -1,0 +1,769 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="S00451B58E961" xml:space="preserve">
+    <value>Key files|*.pem;*.key;*.*</value>
+  </data>
+  <data name="S00734D283D03" xml:space="preserve">
+    <value>Windows refused the startup change. The previous startup preference was restored.</value>
+  </data>
+  <data name="S00BEA004764B" xml:space="preserve">
+    <value>Enable Direct FXP globally? File contents and credentials use plain FTP. Only explicitly enabled accounts and partner rules will be accepted.</value>
+  </data>
+  <data name="S011F8F8DB656" xml:space="preserve">
+    <value>Anonymous / ftp share this guest identity. Public and Mixed modes only.</value>
+  </data>
+  <data name="S012BABEC1E59" xml:space="preserve">
+    <value>Denied CIDRs · deny wins</value>
+  </data>
+  <data name="S056540E6A2E2" xml:space="preserve">
+    <value>Version {0} · Windows x64</value>
+  </data>
+  <data name="S06CD619C2AA1" xml:space="preserve">
+    <value>Maximum log size (MiB)</value>
+  </data>
+  <data name="S09886025E8FD" xml:space="preserve">
+    <value>Private uses named accounts. Public allows anonymous / ftp through a guest account. Mixed enables both.
+
+This wizard starts with loopback addresses, no FXP and no firewall changes. The server stays stopped until setup is complete and you explicitly start it.</value>
+  </data>
+  <data name="S0BAE6108772D" xml:space="preserve">
+    <value>Enter a login.</value>
+  </data>
+  <data name="S0D56A7F73902" xml:space="preserve">
+    <value>Saving settings will restart listeners and close current sessions. Continue?</value>
+  </data>
+  <data name="S0E9161011702" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="S0FA0689DF139" xml:space="preserve">
+    <value>© by www.perplex.click</value>
+  </data>
+  <data name="S12369384853A" xml:space="preserve">
+    <value>&amp;Restore…</value>
+  </data>
+  <data name="S141E40E9DD8A" xml:space="preserve">
+    <value>Group enabled</value>
+  </data>
+  <data name="S143A261F37A8" xml:space="preserve">
+    <value>First-time setup…</value>
+  </data>
+  <data name="S1452EAE2E1AC" xml:space="preserve">
+    <value>Pause display</value>
+  </data>
+  <data name="S1509F561F241" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="S19766ED6CCB2" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="S1B753D3D18DA" xml:space="preserve">
+    <value>Virtual Paths</value>
+  </data>
+  <data name="S1C09F6AEAB1C" xml:space="preserve">
+    <value>Virtual path</value>
+  </data>
+  <data name="S1DB687D4CA70" xml:space="preserve">
+    <value>Generate TLS…</value>
+  </data>
+  <data name="S1EC3E6718F70" xml:space="preserve">
+    <value>Find in log</value>
+  </data>
+  <data name="S1F778130CB1F" xml:space="preserve">
+    <value>Existing local NTFS share folder</value>
+  </data>
+  <data name="S1FF57A29D7C9" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="S2077FF566DAF" xml:space="preserve">
+    <value>&amp;Start</value>
+  </data>
+  <data name="S2103E283FA71" xml:space="preserve">
+    <value>&amp;Configuration</value>
+  </data>
+  <data name="S21ABD176EC4E" xml:space="preserve">
+    <value>Engine response identity mismatch.</value>
+  </data>
+  <data name="S23415A42199B" xml:space="preserve">
+    <value>{0}
+
+JetFXP-Server {1} · Windows x64
+{2}
+
+Listeners
+{3}
+
+Sessions: {4}     Uploaded: {5:N0} B     Downloaded: {6:N0} B
+
+{7}
+{8}</value>
+  </data>
+  <data name="S24959AFE2213" xml:space="preserve">
+    <value>Stop the server before restoring.</value>
+  </data>
+  <data name="S26582B656DCF" xml:space="preserve">
+    <value>Account enabled</value>
+  </data>
+  <data name="S2848C98815A4" xml:space="preserve">
+    <value>Configuration backup saved. Private keys and shared files are excluded. Restore under the same Windows account and machine; keep the original Data/keys folder.</value>
+  </data>
+  <data name="S2B5CE04BADAD" xml:space="preserve">
+    <value>Add guest…</value>
+  </data>
+  <data name="S2B7F6A84DE91" xml:space="preserve">
+    <value>Display name</value>
+  </data>
+  <data name="S2B8A1A002B93" xml:space="preserve">
+    <value>Edit…</value>
+  </data>
+  <data name="S2B98BCC66450" xml:space="preserve">
+    <value>Server navigation</value>
+  </data>
+  <data name="S2CEBC82A5CB9" xml:space="preserve">
+    <value>Allow Direct FXP for members</value>
+  </data>
+  <data name="S2D8F582A408B" xml:space="preserve">
+    <value>&amp;Restart</value>
+  </data>
+  <data name="S2EA172B4E000" xml:space="preserve">
+    <value>About JetFXP-Server</value>
+  </data>
+  <data name="S2EB7984C42B9" xml:space="preserve">
+    <value>E&amp;xit</value>
+  </data>
+  <data name="S33B8F277B7F1" xml:space="preserve">
+    <value>For LAN access select concrete local addresses, 0.0.0.0 (all IPv4) or :: (all IPv6). Separate sockets are used for each family.
+
+For passive FTP, permit the control listener and passive TCP range in Windows Firewall. Forward the same ports on your IPv4 router if required. Configure the public IPv4 manually. CGNAT can prevent incoming connections.
+
+IPv6 usually needs a firewall rule instead of a NAT rule. SFTP only needs its single listener port.
+
+Always verify certificate or SSH fingerprints in JetFXP before saving trust. Plain FTP sends passwords and content without encryption.</value>
+  </data>
+  <data name="S33C15B54838C" xml:space="preserve">
+    <value>Restore saved backup…</value>
+  </data>
+  <data name="S34033D5F933A" xml:space="preserve">
+    <value>Keep the server running after closing this window?
+
+Yes: keep running
+No: stop server and exit
+Cancel: return to the window</value>
+  </data>
+  <data name="S34CA0E766088" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="S34EF1B694902" xml:space="preserve">
+    <value>Preview effective rights</value>
+  </data>
+  <data name="S3583A358A585" xml:space="preserve">
+    <value>Children</value>
+  </data>
+  <data name="S35BA56AED1E3" xml:space="preserve">
+    <value>OpenSSH public keys · one per line · no authorized_keys options</value>
+  </data>
+  <data name="S36440F6EBE82" xml:space="preserve">
+    <value>TLS certificate DNS / IP SANs, comma-separated</value>
+  </data>
+  <data name="S38DA1505CA83" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="S3B2EFAF52C83" xml:space="preserve">
+    <value>Directory Access</value>
+  </data>
+  <data name="S3E8FB11EFC9E" xml:space="preserve">
+    <value>Server settings</value>
+  </data>
+  <data name="S40F97E7F9D12" xml:space="preserve">
+    <value>Implicit FTPS</value>
+  </data>
+  <data name="S4301B5EAF60E" xml:space="preserve">
+    <value>Edit settings…</value>
+  </data>
+  <data name="S456C76E629EC" xml:space="preserve">
+    <value>Listen on</value>
+  </data>
+  <data name="S47A84E92D5B2" xml:space="preserve">
+    <value>Records</value>
+  </data>
+  <data name="S49EDB2D04031" xml:space="preserve">
+    <value>&amp;About</value>
+  </data>
+  <data name="S4A1874518D99" xml:space="preserve">
+    <value>DNS hostnames and IP SANs, comma-separated (for example localhost, 127.0.0.1, ::1)</value>
+  </data>
+  <data name="S4A4C59C5208E" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="S4C299360549D" xml:space="preserve">
+    <value>Plain FTP · passwords and content are unencrypted</value>
+  </data>
+  <data name="S4FEC9E011C35" xml:space="preserve">
+    <value>Plain FTP sends passwords and file contents without encryption. Enable it explicitly?</value>
+  </data>
+  <data name="S505437FD8193" xml:space="preserve">
+    <value>Enter a group name.</value>
+  </data>
+  <data name="S563DA8C4E4DF" xml:space="preserve">
+    <value>Cannot inspect the engine identity.</value>
+  </data>
+  <data name="S565339BC4D33" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="S57A5CE9121D4" xml:space="preserve">
+    <value>Quota MiB · 0 = unlimited</value>
+  </data>
+  <data name="S57C6DE60751C" xml:space="preserve">
+    <value>Named account login (Private / Mixed)</value>
+  </data>
+  <data name="S599C8AF09345" xml:space="preserve">
+    <value>Cannot verify engine process.</value>
+  </data>
+  <data name="S5A3CADEF7959" xml:space="preserve">
+    <value>&amp;Help</value>
+  </data>
+  <data name="S5A7E1CB9DEDA" xml:space="preserve">
+    <value>Mode: {0}
+
+Share: {1}
+
+Account: {2}
+
+Protocols: {3}
+
+Bindings: {4}
+
+FXP: disabled · Windows startup: {5}</value>
+  </data>
+  <data name="S5AA930B7D383" xml:space="preserve">
+    <value>JetFXP-Server · disconnected</value>
+  </data>
+  <data name="S5E9522BA671E" xml:space="preserve">
+    <value>New password · leave empty to keep existing · minimum 12 characters</value>
+  </data>
+  <data name="S5ED7780BF4EA" xml:space="preserve">
+    <value>Direct FXP also requires the global switch and explicit partner IP/port rules.</value>
+  </data>
+  <data name="S60F6B29EA1A6" xml:space="preserve">
+    <value>Protocols &amp; Keys</value>
+  </data>
+  <data name="S61766D586F4D" xml:space="preserve">
+    <value>Operating mode</value>
+  </data>
+  <data name="S6180306742C5" xml:space="preserve">
+    <value>Custom local addresses, comma-separated</value>
+  </data>
+  <data name="S618B57689FC1" xml:space="preserve">
+    <value>Use at least 12 characters.</value>
+  </data>
+  <data name="S61B68D2F659A" xml:space="preserve">
+    <value>No Windows startup, guest upload, Direct FXP or firewall rule will be enabled by this wizard. These options can be configured separately.</value>
+  </data>
+  <data name="S627BF23CADC9" xml:space="preserve">
+    <value>JetFXP-Server</value>
+  </data>
+  <data name="S632221B0BB9B" xml:space="preserve">
+    <value>Import TLS PEM…</value>
+  </data>
+  <data name="S649835645CAF" xml:space="preserve">
+    <value>Password · at least 12 characters</value>
+  </data>
+  <data name="S6597D0938A98" xml:space="preserve">
+    <value>Server denied CIDRs</value>
+  </data>
+  <data name="S65D48235A91E" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="S663EA1BFFFE5" xml:space="preserve">
+    <value>to</value>
+  </data>
+  <data name="S66880D2D8216" xml:space="preserve">
+    <value>Authentication</value>
+  </data>
+  <data name="S6750AD4F09B0" xml:space="preserve">
+    <value>Bandwidth KiB/s · 0 = server limit</value>
+  </data>
+  <data name="S6860B86624FD" xml:space="preserve">
+    <value>Choose at least one protocol.</value>
+  </data>
+  <data name="S6A6E664D3E8B" xml:space="preserve">
+    <value>The live view below continues while you navigate settings. Pause display affects only the display. Disconnect and Abort transfer act immediately on the selected session.</value>
+  </data>
+  <data name="S6B0CC904D081" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="S6B983A81E5E8" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="S6EB56599CD86" xml:space="preserve">
+    <value>Engine disconnected</value>
+  </data>
+  <data name="S741EA8F49B3F" xml:space="preserve">
+    <value>Who can connect?</value>
+  </data>
+  <data name="S7430D8A22735" xml:space="preserve">
+    <value>The pipe is not owned by the installed JetFXP engine.</value>
+  </data>
+  <data name="S74A883A037BC" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="S762EBB70EF0E" xml:space="preserve">
+    <value>Group name</value>
+  </data>
+  <data name="S76900F1BFD16" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="S76CE8414702F" xml:space="preserve">
+    <value>The file {0} is missing from the package.</value>
+  </data>
+  <data name="S76EAF71301C1" xml:space="preserve">
+    <value>Log user filter</value>
+  </data>
+  <data name="S78F9532BA52A" xml:space="preserve">
+    <value>Delete this account/group? Shared files will be retained.</value>
+  </data>
+  <data name="S7B86803A4A1C" xml:space="preserve">
+    <value>Connect to the engine first.</value>
+  </data>
+  <data name="S7D9EB7ACB13E" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="S7E1B0D5641F2" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="S7F743D4CC54A" xml:space="preserve">
+    <value>Copy…</value>
+  </data>
+  <data name="S8087E71EB544" xml:space="preserve">
+    <value>Network help</value>
+  </data>
+  <data name="S810C6EA983AC" xml:space="preserve">
+    <value>LAN CIDRs using local PASV address (comma-separated)</value>
+  </data>
+  <data name="S8416A1ADEEBA" xml:space="preserve">
+    <value>Replacing an identity changes its fingerprint. Existing clients must explicitly trust the new identity. Private keys are protected with Windows DPAPI.</value>
+  </data>
+  <data name="S84703CFC1F76" xml:space="preserve">
+    <value>User filter</value>
+  </data>
+  <data name="S8506B9B377AD" xml:space="preserve">
+    <value>Listener test</value>
+  </data>
+  <data name="S875DA80BCA3C" xml:space="preserve">
+    <value>Add SFTP</value>
+  </data>
+  <data name="S87BD2EA6DA27" xml:space="preserve">
+    <value>Enter a login and a password of at least 12 characters.</value>
+  </data>
+  <data name="S87EC6D1E45AA" xml:space="preserve">
+    <value>Choose an existing local NTFS share folder</value>
+  </data>
+  <data name="S88DF4173153B" xml:space="preserve">
+    <value>Configuration recovery required. All listeners remain stopped. A validated backup can be restored; the damaged original is preserved.</value>
+  </data>
+  <data name="S8B59798BC9AE" xml:space="preserve">
+    <value>JetFXP-Server · first-time setup</value>
+  </data>
+  <data name="S8D4D8FEF65EA" xml:space="preserve">
+    <value>Identities</value>
+  </data>
+  <data name="S8D7EC227E683" xml:space="preserve">
+    <value>FXP</value>
+  </data>
+  <data name="S8DE5ECBD30F8" xml:space="preserve">
+    <value>Direct FXP sends file contents over plain FTP between explicitly allowed partner servers. Enable this account?</value>
+  </data>
+  <data name="S8F2C84D2BA75" xml:space="preserve">
+    <value>Start the server after saving this setup</value>
+  </data>
+  <data name="S8F6FB4EB7F42" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="S8FADBC8DE273" xml:space="preserve">
+    <value>Third-party notices</value>
+  </data>
+  <data name="S9075A51423AA" xml:space="preserve">
+    <value>Encrypted configuration backup|*.jetfxpbackup</value>
+  </data>
+  <data name="S92C1CDFDF4CB" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="S93827FF22993" xml:space="preserve">
+    <value>SFTP creates a persistent Ed25519 host key. FTPS creates a self-signed certificate valid for one year. Verify the displayed fingerprint independently in JetFXP.</value>
+  </data>
+  <data name="S93880F80BCED" xml:space="preserve">
+    <value>Allowed CIDRs · empty = no extra restriction</value>
+  </data>
+  <data name="S93C6B664DCE6" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="S94A2F31026E0" xml:space="preserve">
+    <value>Create a new {0} identity? It will take effect when you save settings. Clients must verify its new fingerprint.</value>
+  </data>
+  <data name="S95DB005183BC" xml:space="preserve">
+    <value>Restore validated backup revision {0}?
+Accounts: {1}
+The damaged configuration is retained. Listeners and autostart remain stopped.</value>
+  </data>
+  <data name="S9A06AA08539B" xml:space="preserve">
+    <value>Concurrent sessions · 0 = server limit</value>
+  </data>
+  <data name="S9BCEC6931AD8" xml:space="preserve">
+    <value>Closing the administration window can leave the engine running. No router or firewall changes are performed automatically.</value>
+  </data>
+  <data name="S9C8072FD1876" xml:space="preserve">
+    <value>&amp;Getting started</value>
+  </data>
+  <data name="S9CE78FE395F3" xml:space="preserve">
+    <value>Delete…</value>
+  </data>
+  <data name="S9DCF77F2DA0E" xml:space="preserve">
+    <value>A guest account starts with list/read access only. User data must be outside the application and Data directories.</value>
+  </data>
+  <data name="S9F0F0ED8CECE" xml:space="preserve">
+    <value>SFTP · encrypted SSH</value>
+  </data>
+  <data name="SA0B11345F616" xml:space="preserve">
+    <value>Allow Direct FXP (plain FTP, IPv4)</value>
+  </data>
+  <data name="SA16C88BA4C0C" xml:space="preserve">
+    <value>Listeners</value>
+  </data>
+  <data name="SAA2DCDF5626F" xml:space="preserve">
+    <value>Add…</value>
+  </data>
+  <data name="SAAEB69319106" xml:space="preserve">
+    <value>Login (case-insensitive)</value>
+  </data>
+  <data name="SAB5BB8AD9F8D" xml:space="preserve">
+    <value>Enable Direct FXP (plain FTP, IPv4)</value>
+  </data>
+  <data name="SABB2896DC3C2" xml:space="preserve">
+    <value>MIT License</value>
+  </data>
+  <data name="SADA2718612DD" xml:space="preserve">
+    <value>S&amp;top</value>
+  </data>
+  <data name="SAE984CA15729" xml:space="preserve">
+    <value>Log protocol filter</value>
+  </data>
+  <data name="SB163A511711A" xml:space="preserve">
+    <value>Choose an existing share folder.</value>
+  </data>
+  <data name="SB221C2BAB3A2" xml:space="preserve">
+    <value>Generate SSH…</value>
+  </data>
+  <data name="SB476D455450A" xml:space="preserve">
+    <value>Michael Lappenbusch</value>
+  </data>
+  <data name="SB643A7208E27" xml:space="preserve">
+    <value>Server allowed CIDRs · empty = unrestricted by IP</value>
+  </data>
+  <data name="SB69637957E40" xml:space="preserve">
+    <value>For access from another computer, configure Windows Firewall for the selected control ports. FTP/FTPS also needs TCP 50000–50100 for passive transfers.
+
+For internet access behind IPv4 NAT, forward the control ports and passive range and configure the public IPv4 in Settings. For IPv6, permit the listener in the firewall. CGNAT can prevent incoming IPv4 connections. Router settings are never changed automatically.</value>
+  </data>
+  <data name="SB7E3E4AA4257" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="SB8D0F760B7A2" xml:space="preserve">
+    <value>Restore this configuration? The current configuration will be backed up. Shared files are unchanged.</value>
+  </data>
+  <data name="SBA042877A6A7" xml:space="preserve">
+    <value>Private: named accounts. Public: guest only. Mixed: both. Guest is configured separately under Users.</value>
+  </data>
+  <data name="SBCF689E22D9E" xml:space="preserve">
+    <value>FTP · explicit/implicit FTPS · SFTP · Direct FXP</value>
+  </data>
+  <data name="SBD5F8C8D84BB" xml:space="preserve">
+    <value>Public IPv4 for PASV · leave empty for local address</value>
+  </data>
+  <data name="SBD877F7E51A7" xml:space="preserve">
+    <value>Log session filter</value>
+  </data>
+  <data name="SC8ABFB4AC4FE" xml:space="preserve">
+    <value>&amp;Server</value>
+  </data>
+  <data name="SC8D967F96903" xml:space="preserve">
+    <value>Session ID filter</value>
+  </data>
+  <data name="SC910D474DCD7" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SCAE7D57BC067" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="SCB21C83F4FCC" xml:space="preserve">
+    <value>JSON Lines|*.jsonl|CSV|*.csv|Text|*.txt</value>
+  </data>
+  <data name="SCBECA2301AFC" xml:space="preserve">
+    <value>Test bindings</value>
+  </data>
+  <data name="SCC1413BD0135" xml:space="preserve">
+    <value>Log rotation settings…</value>
+  </data>
+  <data name="SCC23EBBA0793" xml:space="preserve">
+    <value>Passive TCP range</value>
+  </data>
+  <data name="SCD467C62A276" xml:space="preserve">
+    <value>Allowed protocols</value>
+  </data>
+  <data name="SCF017103FCAF" xml:space="preserve">
+    <value>&amp;Backup…</value>
+  </data>
+  <data name="SCF998407890E" xml:space="preserve">
+    <value>Loading public fingerprints…</value>
+  </data>
+  <data name="SD0EF4DBDF301" xml:space="preserve">
+    <value>Connecting to the local engine…</value>
+  </data>
+  <data name="SD17D84A60499" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="SD220A78FF421" xml:space="preserve">
+    <value>Reset password…</value>
+  </data>
+  <data name="SD3242CAD9747" xml:space="preserve">
+    <value>Named account can upload, rename and delete</value>
+  </data>
+  <data name="SD3EF01B4A9C9" xml:space="preserve">
+    <value>Logging</value>
+  </data>
+  <data name="SD5441491AC0A" xml:space="preserve">
+    <value>The Windows service did not start.</value>
+  </data>
+  <data name="SD60183CFA04B" xml:space="preserve">
+    <value>&amp;Settings</value>
+  </data>
+  <data name="SD76E89C9E02E" xml:space="preserve">
+    <value>Inspect / restore last backup…</value>
+  </data>
+  <data name="SD8042EB735A9" xml:space="preserve">
+    <value>&amp;View</value>
+  </data>
+  <data name="SD8F2A69EF645" xml:space="preserve">
+    <value>Windows startup could not be changed.</value>
+  </data>
+  <data name="SDA54EE654EAA" xml:space="preserve">
+    <value>Add FTP</value>
+  </data>
+  <data name="SDBD4697943BA" xml:space="preserve">
+    <value>Public access needs FTP or FTPS. SFTP does not allow anonymous accounts.</value>
+  </data>
+  <data name="SDCF38DB3F64D" xml:space="preserve">
+    <value>Invalid engine identity.</value>
+  </data>
+  <data name="SDEB82EED524E" xml:space="preserve">
+    <value>&amp;Groups</value>
+  </data>
+  <data name="SDFFB64DC7001" xml:space="preserve">
+    <value>Limits</value>
+  </data>
+  <data name="SE0EDFEB3A71A" xml:space="preserve">
+    <value>Reset password</value>
+  </data>
+  <data name="SE2E2E1BB354A" xml:space="preserve">
+    <value>{0} the server? Existing sessions will close after the configured transfer grace period.</value>
+  </data>
+  <data name="SE3087D42AFBD" xml:space="preserve">
+    <value>Add implicit FTPS</value>
+  </data>
+  <data name="SE391EB46C1DA" xml:space="preserve">
+    <value>Setup is complete. Use Users and Settings to change this server.</value>
+  </data>
+  <data name="SE4BB9F1ECE9A" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="SE59A7872967A" xml:space="preserve">
+    <value>User Allow/Deny overrides the group. Inherit falls through. Deny wins ties; the longest matching path wins.</value>
+  </data>
+  <data name="SE6262D74D460" xml:space="preserve">
+    <value>Allow each partner direction explicitly. Active target ports must be ≥1024. Guest, TLS, loopback and sensitive addresses are refused.</value>
+  </data>
+  <data name="SE69F8A87E27A" xml:space="preserve">
+    <value>Certificate names</value>
+  </data>
+  <data name="SE7493E0B1C2B" xml:space="preserve">
+    <value>Import SSH key…</value>
+  </data>
+  <data name="SE92D56F183DC" xml:space="preserve">
+    <value>New password · minimum 12 characters</value>
+  </data>
+  <data name="SE990DFED7B96" xml:space="preserve">
+    <value>The engine could not start. Check Data permissions and whether another instance is running.</value>
+  </data>
+  <data name="SEA2100DC89AE" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="SEA680202C995" xml:space="preserve">
+    <value>Exit JetFXP-Server</value>
+  </data>
+  <data name="SEAC95B8AA987" xml:space="preserve">
+    <value>Abort transfer…</value>
+  </data>
+  <data name="SEBEA7BA1B28F" xml:space="preserve">
+    <value>{0} sessions · Up {1:N0} B · Down {2:N0} B</value>
+  </data>
+  <data name="SED077F3D8125" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="SED18A4042D68" xml:space="preserve">
+    <value>Explicit FTPS · AUTH TLS required</value>
+  </data>
+  <data name="SEF1A419D7940" xml:space="preserve">
+    <value>Enable diagnostic events (credentials are never logged)</value>
+  </data>
+  <data name="SF1142965D0E6" xml:space="preserve">
+    <value>Disconnect…</value>
+  </data>
+  <data name="SF12BC2F10C4E" xml:space="preserve">
+    <value>Allow plain-FTP Direct FXP for every member of this group?</value>
+  </data>
+  <data name="SF38C4AC1D9DC" xml:space="preserve">
+    <value>Rotated archives</value>
+  </data>
+  <data name="SFA618F129907" xml:space="preserve">
+    <value>Limits &amp; IP Access</value>
+  </data>
+  <data name="SFA79D090923E" xml:space="preserve">
+    <value>Primary group</value>
+  </data>
+  <data name="SFB227B5FF513" xml:space="preserve">
+    <value>Add folder…</value>
+  </data>
+  <data name="SFB4E516A6554" xml:space="preserve">
+    <value>&amp;Users</value>
+  </data>
+  <data name="SFE6ABA52B879" xml:space="preserve">
+    <value>JetFXP-Server.Engine.exe is missing.</value>
+  </data>
+  <data name="SFFA9044B9340" xml:space="preserve">
+    <value> | </value>
+  </data>
+  <data name="SD4B1EA5708DD" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="S39BBB719FA2B" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="S6959B4159575" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="SB512D97E7CBF" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="SCF0883343F4A" xml:space="preserve">
+    <value>Protocol</value>
+  </data>
+  <data name="SBF5505174A73" xml:space="preserve">
+    <value>IP</value>
+  </data>
+  <data name="S22965568D22A" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="S9C8A9579ABE5" xml:space="preserve">
+    <value>Direction</value>
+  </data>
+  <data name="S4D8000301FCC" xml:space="preserve">
+    <value>Bytes</value>
+  </data>
+  <data name="SE02B1242F2CC" xml:space="preserve">
+    <value>KiB/s</value>
+  </data>
+  <data name="S6881779466A9" xml:space="preserve">
+    <value>Idle seconds</value>
+  </data>
+  <data name="SC6B88040892B" xml:space="preserve">
+    <value>Transfer ID</value>
+  </data>
+  <data name="SD23612B066F2" xml:space="preserve">
+    <value>FXP role</value>
+  </data>
+  <data name="SEB8E1FFF6A20" xml:space="preserve">
+    <value>FXP peer</value>
+  </data>
+  <data name="S53671DE29BD9" xml:space="preserve">
+    <value>Time UTC</value>
+  </data>
+  <data name="S1709305C9FA9" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="S4E1F49A9C8AE" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="SDDE8BEF78CBB" xml:space="preserve">
+    <value>Transfer</value>
+  </data>
+  <data name="S2F77668A9DFB" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="S9D6322C1F4D9" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="S5ED8944A85A9" xml:space="preserve">
+    <value>Guest</value>
+  </data>
+  <data name="SDCD1D5223F73" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="S1044A4C056D0" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="S3D97F48195CE" xml:space="preserve">
+    <value>Virtual mount</value>
+  </data>
+  <data name="S9E733F7247B9" xml:space="preserve">
+    <value>Physical folder</value>
+  </data>
+  <data name="S62FA5A5B0D3C" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="S3F72F0385768" xml:space="preserve">
+    <value>Inherit</value>
+  </data>
+  <data name="SA330395CC0A5" xml:space="preserve">
+    <value>list</value>
+  </data>
+  <data name="S13A170F00A5F" xml:space="preserve">
+    <value>traverse</value>
+  </data>
+  <data name="S3316348DBADF" xml:space="preserve">
+    <value>read</value>
+  </data>
+  <data name="S10FD874B68DA" xml:space="preserve">
+    <value>write</value>
+  </data>
+  <data name="SD093B090A7CC" xml:space="preserve">
+    <value>overwrite</value>
+  </data>
+  <data name="SAE524B54D9B5" xml:space="preserve">
+    <value>append</value>
+  </data>
+  <data name="S9E84869D369B" xml:space="preserve">
+    <value>rename</value>
+  </data>
+  <data name="S6197595503F0" xml:space="preserve">
+    <value>delete</value>
+  </data>
+  <data name="S956F01CF92C4" xml:space="preserve">
+    <value>createDirectory</value>
+  </data>
+  <data name="S4A31806A70DE" xml:space="preserve">
+    <value>removeDirectory</value>
+  </data>
+  <data name="SD6AF0A531013" xml:space="preserve">
+    <value>setTimestamps</value>
+  </data>
+  <data name="AggregateRates" xml:space="preserve">
+    <value>{0} sessions · Up {1:N1} KiB/s · Down {2:N1} KiB/s</value>
+  </data>
+  <data name="LogExportPrivacy" xml:space="preserve">
+    <value>Exported logs can contain private virtual paths, account names and IP addresses. Save only to a trusted location. Continue?</value>
+  </data>
+</root>
