@@ -1,0 +1,13 @@
+# Version 1.0.0 — operating assumptions and limits
+
+The user explicitly instructed: “Gehe davon aus das es unter Windows 11 funktioniert und stelle es fertig.” The requested Windows target is accepted as an assumption for this delivery. Unexecuted tests are not marked passed.
+
+1. **Native Windows:** GUI/DPI/accessibility, SCM/boot/logoff, NTFS replacement races, DPAPI/foreign-SID named pipes, clean-VM installation/upgrade/uninstall and NAT behavior were not executed on this Linux build host. The Windows acceptance procedure remains available.
+2. **Original client FTPS:** the preserved earlier Linux run of the unchanged JetFXP 1.0.3 adapters failed control/data TLS session reuse. Independent explicit/implicit FTPS tests pass. No weaker TLS policy or client changes were introduced. The original client source was not supplied in the current checkpoint, so its adapter test was not rerun. Windows Schannel interoperability remains the requested assumption.
+3. **Direct FXP lab:** directional policy tests and the earlier command-sequence test are available. A real two-private-host 1-GiB capture in both roles was not executed. Loopback and invented packet captures are not substituted for that evidence.
+4. **Quota/external writers:** writes use locked reservation/accounting per account. Each new upload rescans the share; sustained uploads reconcile external changes every two seconds. Failed scans reject uploads. External applications can themselves exceed quota; the server cannot undo their writes. Partial files remain visible and charged for resume. Keep quota trees manageable.
+5. **Storage:** local NTFS only; UNC/network volumes, reparse points and file hardlinks are rejected. Cross-mount moves, POSIX CHMOD/ownership, shell execution, forwarding and link creation are unsupported. Directory handles are bounded to 128 per session; listings use pages of at most 128 entries.
+6. **Identities/backups:** PEM certificate/private-key and OpenSSH key import are supported. PFX input, encrypted full-identity export, encrypted private-key input and optional RSA host-key generation are not provided. Configuration backups exclude private keys/shared files and use the original Windows protection context. Only local Windows operator accounts are supported by the installer.
+7. **Distribution:** unsigned x64 packages. No automatic updater, telemetry, external IP discovery, independent security certification or byte-identical reproducibility claim. Native working-set/UI-latency, actual Windows disk-full and crash/power-loss tests remain unexecuted.
+
+Implemented functionality and executed checks are mapped in `TRACEABILITY.md` and `RELEASE_TEST_REPORT.md`.

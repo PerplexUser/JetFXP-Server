@@ -1,0 +1,5 @@
+Test run for /workspace/scratch/6165de125ebb/JetFXP-Server/tests/JetFXP.Server.Contracts.Tests/bin/Release/net10.0/JetFXP.Server.Contracts.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     6, Skipped:     0, Total:     6, Duration: 107 ms - JetFXP.Server.Contracts.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

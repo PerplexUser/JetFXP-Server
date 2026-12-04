@@ -1,0 +1,11 @@
+PASS FTP IPv4 passive
+PASS FTP IPv4 active PORT
+PASS FTP IPv6 EPSV
+PASS FTP IPv6 EPRT
+PASS Explicit FTPS TLS 1.2
+PASS Explicit FTPS TLS 1.3
+PASS Implicit FTPS TLS 1.2
+PASS Implicit FTPS IPv6 TLS 1.3
+PASS FTP traversal and bounce rejection
+PASS Resume, append and SHA-256
+PASS Clean stop

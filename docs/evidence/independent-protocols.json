@@ -1,0 +1,61 @@
+{
+  "platform": "linux",
+  "host": "TCP fixture (no administration IPC)",
+  "tests": [
+    {
+      "test": "FTP IPv4 passive",
+      "status": "PASS",
+      "seconds": 0.35
+    },
+    {
+      "test": "FTP IPv4 active PORT",
+      "status": "PASS",
+      "seconds": 0.177
+    },
+    {
+      "test": "FTP IPv6 EPSV",
+      "status": "PASS",
+      "seconds": 0.172
+    },
+    {
+      "test": "FTP IPv6 EPRT",
+      "status": "PASS",
+      "seconds": 0.482
+    },
+    {
+      "test": "Explicit FTPS TLS 1.2",
+      "status": "PASS",
+      "seconds": 0.207
+    },
+    {
+      "test": "Explicit FTPS TLS 1.3",
+      "status": "PASS",
+      "seconds": 0.23
+    },
+    {
+      "test": "Implicit FTPS TLS 1.2",
+      "status": "PASS",
+      "seconds": 0.197
+    },
+    {
+      "test": "Implicit FTPS IPv6 TLS 1.3",
+      "status": "PASS",
+      "seconds": 0.222
+    },
+    {
+      "test": "FTP traversal and bounce rejection",
+      "status": "PASS",
+      "seconds": 0.348
+    },
+    {
+      "test": "Resume, append and SHA-256",
+      "status": "PASS",
+      "seconds": 0.182
+    },
+    {
+      "test": "Clean stop",
+      "status": "PASS",
+      "seconds": 0.0
+    }
+  ]
+}

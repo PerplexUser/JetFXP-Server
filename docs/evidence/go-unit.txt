@@ -1,0 +1,60 @@
+?   	jetfxp/server/cmd/jetfxp-server	[no test files]
+?   	jetfxp/server/internal/activity	[no test files]
+=== RUN   TestPasswordHashAndAuthentication
+--- PASS: TestPasswordHashAndAuthentication (1.99s)
+PASS
+ok  	jetfxp/server/internal/auth	2.003s
+=== RUN   TestSharedGoldenStoppedConfig
+--- PASS: TestSharedGoldenStoppedConfig (0.00s)
+=== RUN   TestCommitRevisionBackupAndCorruption
+--- PASS: TestCommitRevisionBackupAndCorruption (0.02s)
+=== RUN   TestUnsafeConfig
+--- PASS: TestUnsafeConfig (0.00s)
+=== RUN   TestSeparateWildcardFamilies
+--- PASS: TestSeparateWildcardFamilies (0.00s)
+PASS
+ok  	jetfxp/server/internal/config	0.026s
+=== RUN   TestFTPControlAndExplicitTLSOverMemoryTransport
+=== RUN   TestFTPControlAndExplicitTLSOverMemoryTransport/plain
+=== RUN   TestFTPControlAndExplicitTLSOverMemoryTransport/explicitTLS
+--- PASS: TestFTPControlAndExplicitTLSOverMemoryTransport (2.10s)
+    --- PASS: TestFTPControlAndExplicitTLSOverMemoryTransport/plain (1.60s)
+    --- PASS: TestFTPControlAndExplicitTLSOverMemoryTransport/explicitTLS (0.50s)
+PASS
+ok  	jetfxp/server/internal/ftp	2.125s
+=== RUN   TestFxpExplicitPolicy
+--- PASS: TestFxpExplicitPolicy (0.00s)
+PASS
+ok  	jetfxp/server/internal/fxp	0.013s
+?   	jetfxp/server/internal/identity	[no test files]
+=== RUN   TestSharedGoldenRequest
+--- PASS: TestSharedGoldenRequest (0.00s)
+=== RUN   TestFramingAndBounds
+--- PASS: TestFramingAndBounds (0.00s)
+PASS
+ok  	jetfxp/server/internal/ipc	0.007s
+?   	jetfxp/server/internal/limits	[no test files]
+?   	jetfxp/server/internal/platform	[no test files]
+=== RUN   TestRejectHostilePaths
+--- PASS: TestRejectHostilePaths (0.00s)
+=== RUN   TestRightsPrecedenceAndTraversal
+--- PASS: TestRightsPrecedenceAndTraversal (0.00s)
+PASS
+ok  	jetfxp/server/internal/policy	0.007s
+?   	jetfxp/server/internal/server	[no test files]
+?   	jetfxp/server/internal/service	[no test files]
+=== RUN   TestEncryptedSFTPSubsystemOverMemoryTransport
+--- PASS: TestEncryptedSFTPSubsystemOverMemoryTransport (1.07s)
+=== RUN   TestPublicKeySFTPSubsystemOverMemoryTransport
+--- PASS: TestPublicKeySFTPSubsystemOverMemoryTransport (0.39s)
+PASS
+ok  	jetfxp/server/internal/sftp	1.475s
+=== RUN   TestTransferLockResumeAndQuota
+--- PASS: TestTransferLockResumeAndQuota (0.01s)
+=== RUN   TestLinksCannotEscape
+--- PASS: TestLinksCannotEscape (0.00s)
+=== RUN   TestMountAndPermissions
+--- PASS: TestMountAndPermissions (0.00s)
+PASS
+ok  	jetfxp/server/internal/storage	0.046s
+?   	jetfxp/server/internal/testutil	[no test files]

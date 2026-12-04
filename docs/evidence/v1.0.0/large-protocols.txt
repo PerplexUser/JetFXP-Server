@@ -1,0 +1,23 @@
+PASS FTP IPv4 passive
+PASS FTP IPv4 active PORT
+PASS FTP IPv6 EPSV
+PASS FTP IPv6 EPRT
+PASS Explicit FTPS TLS 1.2
+PASS Explicit FTPS TLS 1.3
+PASS Implicit FTPS TLS 1.2
+PASS Implicit FTPS IPv6 TLS 1.3
+PASS FTP traversal and bounce rejection
+PASS Resume, append and SHA-256
+PASS FTPS PROT C, CCC and unbound data rejection
+PASS TYPE A CRLF round trip
+FTP: 5368709120 bytes upload/download SHA256=5a6379450cdf4829e66a9f2a313988b9a072b20925c0e0cc109bda4c3c9377e1; REST=4295098368
+PASS FTP 5-GiB round trip and 64-bit REST
+Explicit: 5368709120 bytes upload/download SHA256=5a6379450cdf4829e66a9f2a313988b9a072b20925c0e0cc109bda4c3c9377e1; REST=4295098368
+PASS Explicit 5-GiB round trip and 64-bit REST
+Implicit: 5368709120 bytes upload/download SHA256=5a6379450cdf4829e66a9f2a313988b9a072b20925c0e0cc109bda4c3c9377e1; REST=4295098368
+PASS Implicit 5-GiB round trip and 64-bit REST
+PASS Ten concurrent 1-GiB downloads
+{"append":"PASS","bytes":5368709120,"offset64":"PASS","protocol":"SFTP","resumeOffset":2684354560,"seconds":43.062495264,"sha256":"5a6379450cdf4829e66a9f2a313988b9a072b20925c0e0cc109bda4c3c9377e1"}
+
+PASS SFTP 5-GiB interruption/resume, append and 64-bit offsets
+PASS Clean stop

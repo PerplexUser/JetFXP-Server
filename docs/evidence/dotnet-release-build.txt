@@ -1,0 +1,9 @@
+  JetFXP.Server.Contracts -> /workspace/scratch/6165de125ebb/JetFXP-Server/src/JetFXP.Server.Contracts/bin/Release/net10.0/JetFXP.Server.Contracts.dll
+  JetFXP.Server.Desktop -> /workspace/scratch/6165de125ebb/JetFXP-Server/src/JetFXP.Server.Desktop/bin/Release/net10.0-windows/win-x64/JetFXP-Server.dll
+  JetFXP.Server.Contracts.Tests -> /workspace/scratch/6165de125ebb/JetFXP-Server/tests/JetFXP.Server.Contracts.Tests/bin/Release/net10.0/JetFXP.Server.Contracts.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:17.50

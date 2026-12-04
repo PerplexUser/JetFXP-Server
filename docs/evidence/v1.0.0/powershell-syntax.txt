@@ -1,0 +1,6 @@
+install.ps1: syntax PASS
+uninstall.ps1: syntax PASS
+build.ps1: syntax PASS
+configure-firewall.ps1: syntax PASS
+smoke-test.ps1: syntax PASS
+test-windows.ps1: syntax PASS

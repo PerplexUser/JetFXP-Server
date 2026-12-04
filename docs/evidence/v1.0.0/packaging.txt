@@ -1,0 +1,21 @@
+Command line defined: "PAYLOAD=/workspace/scratch/6165de125ebb/JetFXP-Server/artifacts/installed"
+Command line defined: "OUTPUT=/workspace/scratch/6165de125ebb/JetFXP-Server/artifacts/release/JetFXP-Server-v1.0.0-win-x64-setup.exe"
+Processing script file: "/workspace/scratch/6165de125ebb/JetFXP-Server/installer/JetFXP-Server.nsi" (UTF8)
+
+Processed 1 file, writing output (amd64-unicode):
+
+Output: "/workspace/scratch/6165de125ebb/JetFXP-Server/artifacts/release/JetFXP-Server-v1.0.0-win-x64-setup.exe"
+Install: 6 pages (384 bytes), 6 sections (2 required) (24720 bytes), 460 instructions (12880 bytes), 244 strings (11564 bytes), 1 language table (354 bytes).
+Uninstall: 3 pages (256 bytes), 1 section (4120 bytes), 148 instructions (4144 bytes), 147 strings (5514 bytes), 1 language table (254 bytes).
+Datablock optimizer saved 26498 bytes (~0.0%).
+
+Using zlib (compress whole) compression.
+
+EXE header size:              150528 / 134656 bytes
+Install code:                          (38122 bytes)
+Install data:                          (125486964 bytes)
+Uninstall code+data:                   (50720 bytes)
+Compressed data:            49780179 / 125575806 bytes
+CRC (0x9F44CD47):                  4 / 4 bytes
+
+Total size:                 49930711 / 125710466 bytes (39.7%)

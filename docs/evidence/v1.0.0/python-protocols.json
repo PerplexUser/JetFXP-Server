@@ -1,0 +1,96 @@
+{
+  "platform": "linux",
+  "host": "TCP fixture (no administration IPC)",
+  "tests": [
+    {
+      "test": "FTP IPv4 passive",
+      "status": "PASS",
+      "seconds": 0.271
+    },
+    {
+      "test": "FTP IPv4 active PORT",
+      "status": "PASS",
+      "seconds": 0.201
+    },
+    {
+      "test": "FTP IPv6 EPSV",
+      "status": "PASS",
+      "seconds": 0.143
+    },
+    {
+      "test": "FTP IPv6 EPRT",
+      "status": "PASS",
+      "seconds": 0.335
+    },
+    {
+      "test": "Explicit FTPS TLS 1.2",
+      "status": "PASS",
+      "seconds": 0.162
+    },
+    {
+      "test": "Explicit FTPS TLS 1.3",
+      "status": "PASS",
+      "seconds": 0.195
+    },
+    {
+      "test": "Implicit FTPS TLS 1.2",
+      "status": "PASS",
+      "seconds": 0.134
+    },
+    {
+      "test": "Implicit FTPS IPv6 TLS 1.3",
+      "status": "PASS",
+      "seconds": 0.182
+    },
+    {
+      "test": "FTP traversal and bounce rejection",
+      "status": "PASS",
+      "seconds": 0.13
+    },
+    {
+      "test": "Resume, append and SHA-256",
+      "status": "PASS",
+      "seconds": 0.13
+    },
+    {
+      "test": "FTPS PROT C, CCC and unbound data rejection",
+      "status": "PASS",
+      "seconds": 0.507
+    },
+    {
+      "test": "TYPE A CRLF round trip",
+      "status": "PASS",
+      "seconds": 0.164
+    },
+    {
+      "test": "FTP 5-GiB round trip and 64-bit REST",
+      "status": "PASS",
+      "seconds": 16.644
+    },
+    {
+      "test": "Explicit 5-GiB round trip and 64-bit REST",
+      "status": "PASS",
+      "seconds": 17.282
+    },
+    {
+      "test": "Implicit 5-GiB round trip and 64-bit REST",
+      "status": "PASS",
+      "seconds": 16.938
+    },
+    {
+      "test": "Ten concurrent 1-GiB downloads",
+      "status": "PASS",
+      "seconds": 5.187
+    },
+    {
+      "test": "SFTP 5-GiB interruption/resume, append and 64-bit offsets",
+      "status": "PASS",
+      "seconds": 43.072
+    },
+    {
+      "test": "Clean stop",
+      "status": "PASS",
+      "seconds": 0.0
+    }
+  ]
+}

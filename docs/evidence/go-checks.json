@@ -1,0 +1,71 @@
+[
+  {
+    "name": "go-verify",
+    "command": [
+      "mod",
+      "verify"
+    ],
+    "exit": 0,
+    "platform": "linux"
+  },
+  {
+    "name": "go-unit",
+    "command": [
+      "test",
+      "-count=1",
+      "-v",
+      "./..."
+    ],
+    "exit": 0,
+    "platform": "linux"
+  },
+  {
+    "name": "go-race",
+    "command": [
+      "test",
+      "-race",
+      "-count=1",
+      "./..."
+    ],
+    "exit": 0,
+    "platform": "linux"
+  },
+  {
+    "name": "windows-engine-build",
+    "command": [
+      "build",
+      "-trimpath",
+      "-ldflags",
+      "-s -w",
+      "-o",
+      "../artifacts/JetFXP-Server.Engine.exe",
+      "./cmd/jetfxp-server"
+    ],
+    "exit": 0,
+    "platform": "windows"
+  },
+  {
+    "name": "linux-test-build",
+    "command": [
+      "build",
+      "-o",
+      "../artifacts/jetfxp-server",
+      "./cmd/jetfxp-server"
+    ],
+    "exit": 0,
+    "platform": "linux"
+  },
+  {
+    "name": "tcp-fixture-build",
+    "command": [
+      "build",
+      "-tags",
+      "testfixture",
+      "-o",
+      "../artifacts/jetfxp-test-host",
+      "./cmd/jetfxp-test-host"
+    ],
+    "exit": 0,
+    "platform": "linux"
+  }
+]

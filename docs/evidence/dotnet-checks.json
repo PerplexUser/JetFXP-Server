@@ -1,0 +1,53 @@
+[
+  {
+    "name": "dotnet-locked-restore",
+    "command": [
+      "restore",
+      "JetFXP-Server.sln",
+      "--locked-mode",
+      "--packages",
+      "/workspace/scratch/6165de125ebb/.tools/nuget",
+      "-m:1"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "dotnet-release-build",
+    "command": [
+      "build",
+      "JetFXP-Server.sln",
+      "-c",
+      "Release",
+      "--no-restore",
+      "-m:1"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "dotnet-contract-tests",
+    "command": [
+      "test",
+      "tests/JetFXP.Server.Contracts.Tests",
+      "-c",
+      "Release",
+      "--no-build",
+      "--no-restore",
+      "-m:1"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "dotnet-windows-publish",
+    "command": [
+      "publish",
+      "src/JetFXP.Server.Desktop",
+      "-c",
+      "Release",
+      "--no-restore",
+      "-m:1",
+      "-o",
+      "artifacts/portable"
+    ],
+    "exit": 0
+  }
+]

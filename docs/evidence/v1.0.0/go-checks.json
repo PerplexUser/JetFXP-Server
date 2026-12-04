@@ -1,0 +1,51 @@
+[
+  {
+    "name": "go-unit",
+    "command": "go test -count=1 -v ./...",
+    "exitCode": 0,
+    "seconds": 33.227
+  },
+  {
+    "name": "go-race",
+    "command": "go test -race -count=1 ./...",
+    "exitCode": 0,
+    "seconds": 54.71
+  },
+  {
+    "name": "windows-engine-build",
+    "command": "go build -buildvcs=false -trimpath -ldflags \"-s -w\" -o ../artifacts/JetFXP-Server.Engine.exe ./cmd/jetfxp-server",
+    "exitCode": 0,
+    "seconds": 15.188,
+    "note": "Final build repeated with VCS stamping disabled; no source behavior changed."
+  },
+  {
+    "name": "go-vet",
+    "command": "go vet ./...",
+    "exitCode": 0,
+    "seconds": 2.441
+  },
+  {
+    "name": "go-verify",
+    "command": "go mod verify",
+    "exitCode": 0,
+    "seconds": 0.208
+  },
+  {
+    "name": "linux-fixture-build",
+    "command": "go build -tags testfixture -o ../artifacts/jetfxp-test-host ./cmd/jetfxp-test-host",
+    "exitCode": 0,
+    "seconds": 0.634
+  },
+  {
+    "name": "linux-engine-build",
+    "command": "go build -o ../artifacts/jetfxp-server ./cmd/jetfxp-server",
+    "exitCode": 0,
+    "seconds": 0.657
+  },
+  {
+    "name": "sftp-probe-build",
+    "command": "go build -tags testfixture -o ../artifacts/jetfxp-sftp-probe ./cmd/jetfxp-sftp-probe",
+    "exitCode": 0,
+    "seconds": 0.394
+  }
+]

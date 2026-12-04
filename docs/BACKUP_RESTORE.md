@@ -1,0 +1,11 @@
+# Backup and restore
+
+Configuration is a single schema-v1 `Data/config.json` snapshot containing settings, account hashes and public keys. The engine is the only writer. It checks the expected revision, writes and flushes a temporary file, atomically replaces the snapshot, and keeps the previous snapshot as `config.json.bak`. Private identities live in `Data/keys` under independent IDs; changing an identity leaves old generations available for rollback.
+
+Configuration → Backup creates a DPAPI-protected `.jetfxpbackup` file. It contains settings and password hashes, **not private keys or shared files**. Restore requires the same Windows machine/account protection context and the original referenced key files. Stop the server first; Restore validates the snapshot and paths before applying it. Securely retain a stopped copy of the protected Data folder for same-machine recovery and back up shares separately.
+
+A corrupt primary config keeps listeners stopped while the protected local administration endpoint remains available. The GUI enters recovery mode, previews the validated `.bak` snapshot and offers explicit restore. Normal configuration mutation and Start are refused. Recovery validates roots, identities and policy, preserves the damaged original as `config.corrupt-<id>.json`, retains the backup, disables autostart and remains stopped. An encrypted configuration backup can also be restored through this workflow. Invalid/future schemas are rejected; configuration is never silently replaced with defaults.
+
+Moving the application directory does not transfer DPAPI secrets to another machine/account. There is no password-encrypted portable full-backup format in this build. For a migration, regenerate identities at the destination and independently verify the changed fingerprints. Alternatively arrange a deliberate, separately reviewed standard key import; no plaintext private-key export is exposed by IPC.
+
+PEM certificate/private-key pairs and unencrypted OpenSSH private keys can be imported explicitly over the local administration pipe. Imported material is stored protected; remove any temporary plaintext import files according to your operating procedure. PFX import and password-encrypted private-key input are not implemented.

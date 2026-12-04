@@ -1,0 +1,4 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/6165de125ebb/JetFXP-Server/src/JetFXP.Server.Contracts/JetFXP.Server.Contracts.csproj (in 121 ms).
+  Restored /workspace/scratch/6165de125ebb/JetFXP-Server/tests/JetFXP.Server.Contracts.Tests/JetFXP.Server.Contracts.Tests.csproj (in 3.78 sec).
+  Restored /workspace/scratch/6165de125ebb/JetFXP-Server/src/JetFXP.Server.Desktop/JetFXP.Server.Desktop.csproj (in 13.3 sec).

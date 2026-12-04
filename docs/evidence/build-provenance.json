@@ -1,0 +1,30 @@
+{
+  "compiledCodeCommit": "899d7dc64f934c4cbece2bad2cd033641f914b1e",
+  "installerSourceCommit": "25b73b86490ac830d06515d2e13c308cf0acd97e",
+  "version": "1.0.0-dev.1",
+  "windowsRuntimeExecuted": false,
+  "executables": [
+    {
+      "file": "JetFXP-Server.Engine.exe",
+      "machine": "AMD64",
+      "bytes": 8871424,
+      "sha256": "57defe563d4f2f8568e7a9a8872670b999903c04fe7a3a3a777fb01702a9c6ce"
+    },
+    {
+      "file": "JetFXP-Server.exe",
+      "machine": "AMD64",
+      "bytes": 116261884,
+      "sha256": "94395a580c0039e6d825826ad3728fa05c9673717fae5dacf9726c1ec0f7c493"
+    },
+    {
+      "file": "JetFXP-Server-v1.0.0-dev.1-win-x64-setup.exe",
+      "machine": "AMD64",
+      "bytes": 49895807,
+      "sha256": "590e8420924287c278db24eaeaf8d964e3cfdba098fe4594a4a9792035fa3f2a"
+    }
+  ],
+  "nsisCompileWarnings": 0,
+  "sharedJsonSchemaFixtures": "PASS",
+  "originalClientFilesUnmodified": 82,
+  "windowsTestProgramsCompiled": true
+}

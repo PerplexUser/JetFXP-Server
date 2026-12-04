@@ -1,0 +1,14 @@
+{
+  "dateUtc": "2026-11-15T11:33:54.351161+00:00",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "python": "3.12.14",
+  "baseCommit": "84c0721d14bc59a627f4389e7d5b30a7c6cac70e",
+  "clientArchive": "JetFXP-v1.0.3-source(2).zip",
+  "clientArchiveSHA256": "ed0da124518bddd323f0fd55a59ec6a1e4b485b6b6128961d4996c5cf80cd0ba",
+  "clientSourceChanges": [],
+  "windowsRuntimeAvailable": false,
+  "productionAdminIPCExecuted": false,
+  "releaseEligible": false,
+  "originalClientFilesCompared": 82
+}

@@ -1,0 +1,16 @@
+?   	jetfxp/server/cmd/jetfxp-server	[no test files]
+?   	jetfxp/server/internal/activity	[no test files]
+ok  	jetfxp/server/internal/auth	1.166s
+ok  	jetfxp/server/internal/config	0.019s
+ok  	jetfxp/server/internal/ftp	0.957s
+ok  	jetfxp/server/internal/fxp	0.005s
+?   	jetfxp/server/internal/identity	[no test files]
+ok  	jetfxp/server/internal/ipc	0.004s
+?   	jetfxp/server/internal/limits	[no test files]
+?   	jetfxp/server/internal/platform	[no test files]
+ok  	jetfxp/server/internal/policy	0.003s
+?   	jetfxp/server/internal/server	[no test files]
+?   	jetfxp/server/internal/service	[no test files]
+ok  	jetfxp/server/internal/sftp	0.924s
+ok  	jetfxp/server/internal/storage	0.009s
+?   	jetfxp/server/internal/testutil	[no test files]

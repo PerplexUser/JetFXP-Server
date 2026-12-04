@@ -1,0 +1,1 @@
+PASS embedded resource catalog: 241 strings; format templates parsed; version 1.0.0

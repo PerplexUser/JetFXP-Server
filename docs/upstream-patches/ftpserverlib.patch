@@ -1,0 +1,396 @@
+--- a/client_handler.go
++++ b/client_handler.go
+@@ -533,6 +533,9 @@
+ }
+ 
+ func (c *clientHandler) idleDeadline() time.Time {
++	if c.driver == nil {
++		return time.Now().Add(30 * time.Second)
++	}
+ 	return time.Now().Add(time.Duration(time.Second.Nanoseconds() * int64(c.server.settings.IdleTimeout)))
+ }
+ 
+@@ -561,6 +564,12 @@
+ func (c *clientHandler) handleCommand(line string) {
+ 	command, param := parseLine(line)
+ 	command = strings.ToUpper(command)
++	if p, ok := c.server.driver.(SessionPolicy); ok {
++		if answer := p.CheckCommand(c, command, param); answer != nil {
++			c.writeMessage(answer.Code, answer.Message)
++			return
++		}
++	}
+ 
+ 	cmdDesc := commandsMap[command]
+ 	if cmdDesc == nil {
+@@ -748,6 +757,7 @@
+ 		return nil, errProtMismatch
+ 	}
+ 
++	conn = &progressConn{Conn: conn, timeout: time.Duration(c.server.settings.TransferIdleTimeout) * time.Second}
+ 	var transferStream io.ReadWriter = conn
+ 
+ 	if c.transferMode == TransferModeDeflate {
+@@ -764,6 +774,18 @@
+ 	c.transfer.SetInfo(info)
+ 
+ 	c.writeMessage(StatusFileStatusOK, "Using transfer connection")
++
++	// Complete TLS even for an empty listing/file. Lazy io-triggered handshakes
++	// would otherwise close a zero-byte data stream before proving its identity.
++	if tlsConn, ok := conn.(*progressConn).Conn.(*tls.Conn); ok {
++		_ = tlsConn.SetDeadline(time.Now().Add(30 * time.Second))
++		if err := tlsConn.Handshake(); err != nil {
++			c.writeMessage(StatusTransferAborted, "Data TLS handshake rejected")
++			c.discardFailedTransfer()
++			return nil, err
++		}
++		_ = tlsConn.SetDeadline(time.Time{})
++	}
+ 
+ 	if c.debug {
+ 		c.logger.Debug(
+@@ -861,6 +883,9 @@
+ }
+ 
+ func (c *clientHandler) checkDataConnectionRequirement(dataConnIP net.IP, channelType DataChannel) error {
++	if p, ok := c.server.driver.(SessionPolicy); ok {
++		return p.CheckDataAddress(c, &net.TCPAddr{IP: dataConnIP}, channelType)
++	}
+ 	var requirement DataConnectionRequirement
+ 
+ 	switch channelType {
+--- a/driver.go
++++ b/driver.go
+@@ -152,6 +152,7 @@
+ 
+ // ClientContext is implemented on the server side to provide some access to few data around the client
+ type ClientContext interface {
++	AbortTransfer()
+ 	// Path provides the path of the current connection
+ 	Path() string
+ 
+@@ -350,10 +351,11 @@
+ 
+ // Settings defines all the server settings
+ type Settings struct {
+-	Listener   net.Listener // (Optional) To provide an already initialized listener
+-	ListenAddr string       // Listening address
+-	PublicHost string       // Public IP to expose (only an IP address is accepted at this stage)
+-	Banner     string       // Banner to use in server status response
++	TransferIdleTimeout int
++	Listener            net.Listener // (Optional) To provide an already initialized listener
++	ListenAddr          string       // Listening address
++	PublicHost          string       // Public IP to expose (only an IP address is accepted at this stage)
++	Banner              string       // Banner to use in server status response
+ 	// PassiveTransferPortRange is the optional port mapping for passive data connections.
+ 	PassiveTransferPortRange PasvPortGetter
+ 	// PassiveTransferPortMultiplexing allows different client IPs to share passive listener ports.
+--- a/handle_dirs.go
++++ b/handle_dirs.go
+@@ -186,6 +186,7 @@
+ }
+ 
+ func (c *clientHandler) handleLIST(param string) error {
++	if handled, err := c.streamDirectory(param, "LIST"); handled { return err }
+ 	info := fmt.Sprintf("LIST %v", param)
+ 
+ 	if files, _, err := c.getFileList(param, true); err == nil || errors.Is(err, io.EOF) {
+@@ -205,6 +206,7 @@
+ }
+ 
+ func (c *clientHandler) handleNLST(param string) error {
++	if handled, err := c.streamDirectory(param, "NLST"); handled { return err }
+ 	info := fmt.Sprintf("NLST %v", param)
+ 
+ 	if files, parentDir, err := c.getFileList(param, true); err == nil || errors.Is(err, io.EOF) {
+@@ -252,6 +254,7 @@
+ 		return nil
+ 	}
+ 
++	if handled, err := c.streamDirectory(param, "MLSD"); handled { return err }
+ 	info := fmt.Sprintf("MLSD %v", param)
+ 
+ 	if files, _, err := c.getFileList(param, false); err == nil || errors.Is(err, io.EOF) {
+--- a/handle_files.go
++++ b/handle_files.go
+@@ -460,6 +460,7 @@
+ 		return nil
+ 	}
+ 
++	if handled, err := c.streamDirectory(param, "STAT"); handled { return err }
+ 	var files []os.FileInfo
+ 	var errList error
+ 
+--- a/handle_misc.go
++++ b/handle_misc.go
+@@ -155,7 +155,7 @@
+ }
+ 
+ func (c *clientHandler) handleOptsHash(args []string) error {
+-	hashMapping := getHashMapping()
++	hashMapping := map[string]HASHAlgo{"SHA-256": HASHAlgoSHA256}
+ 
+ 	if len(args) > 0 {
+ 		// try to change the current hash algorithm to the requested one
+@@ -249,9 +249,10 @@
+ 
+ 	if c.server.settings.EnableHASH {
+ 		var hashLine strings.Builder
+-
+-		nonStandardHashImpl := []string{"XCRC", "MD5", "XMD5", "XSHA", "XSHA1", "XSHA256", "XSHA512"}
+-		hashMapping := getHashMapping()
++		hashLine.WriteString("HASH ")
++
++		nonStandardHashImpl := []string{"XSHA256"}
++		hashMapping := map[string]HASHAlgo{"SHA-256": HASHAlgoSHA256}
+ 
+ 		for k, v := range hashMapping {
+ 			hashLine.WriteString(k)
+--- /dev/null
++++ b/jetfxp_directory.go
+@@ -0,0 +1,83 @@
++package ftpserver
++
++import (
++	"fmt"
++	"io"
++	"os"
++	"path"
++)
++
++type DirectoryStream interface {
++	Readdir(int) ([]os.FileInfo, error)
++	Close() error
++}
++type StreamingDirectoryDriver interface {
++	OpenDirectory(string) (DirectoryStream, error)
++}
++
++func (c *clientHandler) streamDirectory(param, command string) (bool, error) {
++	driver, ok := c.driver.(StreamingDirectoryDriver)
++	if !ok {
++		return false, nil
++	}
++	if !c.server.settings.DisableLISTArgs && command != "STAT" {
++		param = c.checkLISTArgs(param)
++	}
++	name := c.absPath(param)
++	c.SetListPath(name)
++	st, err := c.driver.Stat(name)
++	if err == nil && !st.IsDir() {
++		return false, nil
++	}
++	var dir DirectoryStream
++	if err == nil {
++		dir, err = driver.OpenDirectory(name)
++	}
++	if err != nil {
++		c.writeMessage(StatusFileActionNotTaken, fmt.Sprintf("Could not list: %v", err))
++		return true, nil
++	}
++	defer dir.Close()
++	if command == "STAT" {
++		defer c.multilineAnswer(StatusDirectoryStatus, "STAT "+param)()
++		for {
++			rows, err := dir.Readdir(128)
++			for _, row := range rows {
++				c.writeLine(" " + c.fileStat(row))
++			}
++			if err == io.EOF {
++				return true, nil
++			}
++			if err != nil {
++				return true, err
++			}
++		}
++	}
++	tr, err := c.TransferOpen(command + " " + param)
++	if err != nil {
++		return true, nil
++	}
++	for {
++		rows, readErr := dir.Readdir(128)
++		for _, row := range rows {
++			switch command {
++			case "LIST":
++				_, err = fmt.Fprintf(tr, "%s\r\n", c.fileStat(row))
++			case "NLST":
++				_, err = fmt.Fprintf(tr, "%s\r\n", path.Join(c.getRelativePath(name), row.Name()))
++			case "MLSD":
++				err = c.writeMLSxEntry(tr, row)
++			}
++			if err != nil {
++				break
++			}
++		}
++		if err != nil || readErr != nil {
++			if err == nil && readErr != io.EOF {
++				err = readErr
++			}
++			c.TransferClose(tr, err)
++			return true, nil
++		}
++	}
++}
+--- /dev/null
++++ b/jetfxp_hooks.go
+@@ -0,0 +1,36 @@
++package ftpserver
++
++import (
++	"crypto/tls"
++	"net"
++	"time"
++)
++
++// JetFXP-specific, fail-closed per-session hooks. See docs/PROTOCOL_PATCHES.md.
++type SessionPolicy interface {
++	CheckCommand(ClientContext, string, string) *AnswerCommand
++	CheckDataAddress(ClientContext, *net.TCPAddr, DataChannel) error
++	SessionTLS(ClientContext) (*tls.Config, error)
++}
++
++func (c *clientHandler) sessionTLS() (*tls.Config, error) {
++	if p, ok := c.server.driver.(SessionPolicy); ok {
++		return p.SessionTLS(c)
++	}
++	return c.server.driver.GetTLSConfig()
++}
++func (c *clientHandler) AbortTransfer() { _ = c.handleABOR("") }
++
++type progressConn struct {
++	net.Conn
++	timeout time.Duration
++}
++
++func (c *progressConn) Read(p []byte) (int, error) {
++	_ = c.Conn.SetReadDeadline(time.Now().Add(c.timeout))
++	return c.Conn.Read(p)
++}
++func (c *progressConn) Write(p []byte) (int, error) {
++	_ = c.Conn.SetWriteDeadline(time.Now().Add(c.timeout))
++	return c.Conn.Write(p)
++}
+--- a/transfer_active.go
++++ b/transfer_active.go
+@@ -35,7 +35,11 @@
+ 		return nil
+ 	}
+ 
+-	err = c.checkDataConnectionRequirement(raddr.IP, DataChannelActive)
++	if p, ok := c.server.driver.(SessionPolicy); ok {
++		err = p.CheckDataAddress(c, raddr, DataChannelActive)
++	} else {
++		err = c.checkDataConnectionRequirement(raddr.IP, DataChannelActive)
++	}
+ 	if err != nil {
+ 		// we don't want to expose the full error to the client, we just log it
+ 		c.logger.Warn("Could not validate active data connection requirement", "err", err)
+@@ -48,7 +52,7 @@
+ 	var tlsConfig *tls.Config
+ 
+ 	if c.HasTLSForTransfers() || c.server.settings.TLSRequired == ImplicitEncryption {
+-		tlsConfig, err = c.server.driver.GetTLSConfig()
++		tlsConfig, err = c.sessionTLS()
+ 		if err != nil {
+ 			c.writeMessage(StatusServiceNotAvailable, fmt.Sprintf("Cannot get a TLS config for active connection: %v", err))
+ 
+@@ -70,7 +74,13 @@
+ 	}
+ 
+ 	c.transfer = &activeTransferHandler{
+-		raddr:     raddr,
++		raddr: raddr,
++		authorize: func() error {
++			if p, ok := c.server.driver.(SessionPolicy); ok {
++				return p.CheckDataAddress(c, raddr, DataChannelActive)
++			}
++			return nil
++		},
+ 		laddr:     laddr,
+ 		settings:  c.server.settings,
+ 		tlsConfig: tlsConfig,
+@@ -95,6 +105,7 @@
+ 	settings  *Settings    // Settings
+ 	tlsConfig *tls.Config  // not nil if the active connection requires TLS
+ 	info      string       // transfer info
++	authorize func() error
+ }
+ 
+ func (a *activeTransferHandler) GetInfo() string {
+@@ -106,6 +117,11 @@
+ }
+ 
+ func (a *activeTransferHandler) Open() (net.Conn, error) {
++	if a.authorize != nil {
++		if e := a.authorize(); e != nil {
++			return nil, e
++		}
++	}
+ 	timeout := time.Duration(time.Second.Nanoseconds() * int64(a.settings.ConnectionTimeout))
+ 	dialer := &net.Dialer{Timeout: timeout}
+ 
+--- a/transfer_pasv.go
++++ b/transfer_pasv.go
+@@ -29,13 +29,14 @@
+ 
+ // Passive connection
+ type passiveTransferHandler struct {
+-	listener       net.Listener          // TCP or SSL Listener
+-	deadlineSetter passiveDeadlineSetter // Listener used to set accept deadlines
+-	Port           int                   // TCP Port we are listening on
+-	connection     net.Conn              // TCP Connection established
+-	settings       *Settings             // Settings
+-	info           string                // transfer info
+-	logger         *slog.Logger          // Logger
++	reservationTimer *time.Timer
++	listener         net.Listener          // TCP or SSL Listener
++	deadlineSetter   passiveDeadlineSetter // Listener used to set accept deadlines
++	Port             int                   // TCP Port we are listening on
++	connection       net.Conn              // TCP Connection established
++	settings         *Settings             // Settings
++	info             string                // transfer info
++	logger           *slog.Logger          // Logger
+ 	// data connection requirement checker
+ 	checkDataConn func(dataConnIP net.IP, channelType DataChannel) error
+ }
+@@ -185,7 +186,7 @@
+ 	}
+ 
+ 	if c.HasTLSForTransfers() || c.server.settings.TLSRequired == ImplicitEncryption {
+-		if tlsConfig, err := c.server.driver.GetTLSConfig(); err == nil {
++		if tlsConfig, err := c.sessionTLS(); err == nil {
+ 			listener = tls.NewListener(listener, tlsConfig)
+ 		} else {
+ 			c.writeMessage(StatusServiceNotAvailable, fmt.Sprintf("Cannot get a TLS config: %v", err))
+@@ -200,12 +201,13 @@
+ 		}
+ 	}
+ 	transferHandler := &passiveTransferHandler{
+-		listener:       listener,
+-		deadlineSetter: deadlineSetter,
+-		Port:           exposedPort,
+-		settings:       c.server.settings,
+-		logger:         c.logger,
+-		checkDataConn:  c.checkDataConnectionRequirement,
++		listener:         listener,
++		reservationTimer: time.AfterFunc(time.Duration(c.server.settings.ConnectionTimeout)*time.Second, func() { _ = listener.Close() }),
++		deadlineSetter:   deadlineSetter,
++		Port:             exposedPort,
++		settings:         c.server.settings,
++		logger:           c.logger,
++		checkDataConn:    c.checkDataConnectionRequirement,
+ 	}
+ 
+ 	// We should rewrite this part
+@@ -367,6 +369,9 @@
+ 
+ // Closing only the client connection is not supported at that time
+ func (p *passiveTransferHandler) Close() error {
++	if p.reservationTimer != nil {
++		p.reservationTimer.Stop()
++	}
+ 	if p.listener != nil {
+ 		if err := p.listener.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
+ 			p.logger.Warn("Problem closing passive listener", "err", err)

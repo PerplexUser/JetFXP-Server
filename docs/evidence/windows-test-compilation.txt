@@ -1,0 +1,7 @@
+?   	jetfxp/server/cmd/jetfxp-server	[no test files]
+?   	jetfxp/server/internal/activity	[no test files]
+?   	jetfxp/server/internal/identity	[no test files]
+?   	jetfxp/server/internal/limits	[no test files]
+?   	jetfxp/server/internal/server	[no test files]
+?   	jetfxp/server/internal/service	[no test files]
+?   	jetfxp/server/internal/testutil	[no test files]

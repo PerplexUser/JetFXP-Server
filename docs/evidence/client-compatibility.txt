@@ -1,0 +1,29 @@
+PASS FTP IPv4 passive
+PASS FTP IPv4 active PORT
+PASS FTP IPv6 EPSV
+PASS FTP IPv6 EPRT
+PASS Explicit FTPS TLS 1.2
+PASS Explicit FTPS TLS 1.3
+PASS Implicit FTPS TLS 1.2
+PASS Implicit FTPS IPv6 TLS 1.3
+PASS FTP traversal and bounce rejection
+PASS Resume, append and SHA-256
+PASS unchanged JetFXP adapter: Ftp; staging, resume, read, rename, overwrite, timestamp
+FAIL unchanged JetFXP adapter: ExplicitFtps: The operation timed out.
+FAIL unchanged JetFXP adapter: ImplicitFtps: The operation timed out.
+PASS unchanged JetFXP adapter: Sftp; staging, resume, read, rename, overwrite, timestamp
+PASS exact JetFXP Direct-FXP command sequence (two loopback control sessions)
+
+{"sequence":87,"time":"2026-11-15T11:21:31.992240357Z","level":"Warning","eventId":"DataTLSRejected","sessionId":"b87ea161-d6f1-436c-8632-66ea3314fd9f","user":"test","message":"FTPS data connection did not resume its control TLS session"}
+{"sequence":91,"time":"2026-11-15T11:21:42.269414108Z","level":"Warning","eventId":"DataTLSRejected","sessionId":"017884cf-e9b6-40df-bff1-96258a92b0b0","user":"test","message":"FTPS data connection did not resume its control TLS session"}
+FAIL Unchanged JetFXP 1.0.3 adapters AssertionError('JetFXP adapter compatibility failed')
+Traceback (most recent call last):
+  File "/workspace/scratch/6165de125ebb/JetFXP-Server/tests/protocol_integration.py", line 109, in <module>
+    check('Unchanged JetFXP 1.0.3 adapters',compatibility)
+  File "/workspace/scratch/6165de125ebb/JetFXP-Server/tests/protocol_integration.py", line 21, in check
+    try:fn();results.append({'test':name,'status':'PASS','seconds':round(time.monotonic()-started,3)});print('PASS',name,flush=True)
+        ^^^^
+  File "/workspace/scratch/6165de125ebb/JetFXP-Server/tests/protocol_integration.py", line 108, in compatibility
+    assert result.returncode==0,'JetFXP adapter compatibility failed'
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: JetFXP adapter compatibility failed

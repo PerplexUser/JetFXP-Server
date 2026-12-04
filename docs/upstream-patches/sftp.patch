@@ -1,0 +1,24 @@
+--- a/request-server.go
++++ b/request-server.go
+@@ -5,8 +5,8 @@
+ 	"errors"
+ 	"io"
+ 	"path"
+-	"path/filepath"
+ 	"strconv"
++	"strings"
+ 	"sync"
+ )
+ 
+@@ -347,9 +347,9 @@
+ }
+ 
+ func cleanPathWithBase(base, p string) string {
+-	p = filepath.ToSlash(filepath.Clean(p))
++	// Preserve raw input for JetFXP policy validation before normalization.
+ 	if !path.IsAbs(p) {
+-		return path.Join(base, p)
++		return strings.TrimSuffix(base, "/") + "/" + p
+ 	}
+ 	return p
+ }

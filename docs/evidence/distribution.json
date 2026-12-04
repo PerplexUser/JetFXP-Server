@@ -1,0 +1,25 @@
+{
+  "dateUtc": "2026-11-15T11:43:53.213610+00:00",
+  "releaseEligible": false,
+  "installerCompilation": "PASS (no native execution)",
+  "portableZipCRC": "PASS",
+  "portableEmbeddedSHA256Manifest": "PASS",
+  "sourceZipCRC": "PASS; final source archive refreshed and verified after evidence-only commit",
+  "productExecutables": "two, AMD64, unsigned",
+  "clientBinariesIncluded": false,
+  "dataCredentialsIncluded": false,
+  "compressedPackages": [
+    {
+      "file": "JetFXP-Server-v1.0.0-dev.1-win-x64-setup.exe",
+      "bytes": 49895807,
+      "MiB": 47.58
+    },
+    {
+      "file": "JetFXP-Server-v1.0.0-dev.1-win-x64-portable.zip",
+      "bytes": 49410236,
+      "MiB": 47.12
+    }
+  ],
+  "artifactHashes": "external SHA256SUMS.txt; source archive checksum is updated after the final evidence commit",
+  "windowsTestPrograms": "Cross-compiled successfully; not executed"
+}
