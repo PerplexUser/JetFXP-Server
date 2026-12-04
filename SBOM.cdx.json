@@ -1,0 +1,741 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "JetFXP-Server",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "jetfxp:releasePolicy",
+        "value": "1.0.0 requested with native Windows operation accepted as an assumption"
+      },
+      {
+        "name": "jetfxp:nativeWindowsAcceptance",
+        "value": "not executed; see RELEASE_TEST_REPORT.md"
+      },
+      {
+        "name": "jetfxp:dotnetRuntimeSubcomponents",
+        "value": "Full upstream THIRD-PARTY-NOTICES.TXT reproduced in THIRD_PARTY_NOTICES.txt"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "github.com/Microsoft/go-winio@v0.6.4",
+      "name": "github.com/Microsoft/go-winio",
+      "version": "v0.6.4",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/Microsoft/go-winio@v0.6.4"
+    },
+    {
+      "type": "library",
+      "bom-ref": "github.com/fclairamb/ftpserverlib@v0.33.1",
+      "name": "github.com/fclairamb/ftpserverlib",
+      "version": "v0.33.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/fclairamb/ftpserverlib@v0.33.1",
+      "modified": true,
+      "properties": [
+        {
+          "name": "jetfxp:localPatchSHA256",
+          "value": "b8d6a54d4d815918fb507880b421b08356330dc4358891a28bd5eaca160d1702"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "github.com/pkg/sftp@v1.13.12",
+      "name": "github.com/pkg/sftp",
+      "version": "v1.13.12",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/pkg/sftp@v1.13.12",
+      "modified": true,
+      "properties": [
+        {
+          "name": "jetfxp:localPatchSHA256",
+          "value": "05167e5ccf44aa5f78130459c82e3ebcc1c9a5f3fab1ac90b79b430a15aba36d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "github.com/spf13/afero@v1.15.0",
+      "name": "github.com/spf13/afero",
+      "version": "v1.15.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/spf13/afero@v1.15.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "github.com/kr/fs@v0.1.0",
+      "name": "github.com/kr/fs",
+      "version": "v0.1.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/kr/fs@v0.1.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "golang.org/x/crypto@v0.59.0",
+      "name": "golang.org/x/crypto",
+      "version": "v0.59.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/crypto@v0.59.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "golang.org/x/sys@v0.50.0",
+      "name": "golang.org/x/sys",
+      "version": "v0.50.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/sys@v0.50.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "golang.org/x/text@v0.44.0",
+      "name": "golang.org/x/text",
+      "version": "v0.44.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/text@v0.44.0"
+    },
+    {
+      "type": "framework",
+      "bom-ref": "Go runtime@1.27.4",
+      "name": "Go runtime",
+      "version": "1.27.4",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "microsoft.netcore.app.runtime.win-x64@10.0.15",
+      "name": "microsoft.netcore.app.runtime.win-x64",
+      "version": "10.0.15",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/microsoft.netcore.app.runtime.win-x64@10.0.15"
+    },
+    {
+      "type": "framework",
+      "bom-ref": "microsoft.windowsdesktop.app.runtime.win-x64@10.0.15",
+      "name": "microsoft.windowsdesktop.app.runtime.win-x64",
+      "version": "10.0.15",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/microsoft.windowsdesktop.app.runtime.win-x64@10.0.15"
+    },
+    {
+      "type": "library",
+      "bom-ref": "NSIS generated installer stub and nsExec@3.13",
+      "name": "NSIS generated installer stub and nsExec",
+      "version": "3.13",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "NSIS compiler (not distributed)@3.13",
+      "name": "NSIS compiler (not distributed)",
+      "version": "3.13",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": ".NET SDK (build only)@10.0.404",
+      "name": ".NET SDK (build only)",
+      "version": "10.0.404",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "Microsoft.NET.Test.Sdk@17.14.1",
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "17.14.1",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@17.14.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1c92aa28e13ebec857adad9a107a62d93971617ed9f5515892bf84e6bc04bc70bc7885e2c8ef8af64366f2f98da26ddedab039e96ab153efcdf4d2652c65ec25"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xunit@2.9.3",
+      "name": "xunit",
+      "version": "2.9.3",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/xunit@2.9.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4e55d00629cadf92e938f28702a6cb638c6511e9fd4c169f8ecd15e4a9c0e3066ca102d02628ab091e026c85ef387f0dce45b861e24a3f93ff067ae8766d21f5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xunit.runner.visualstudio@3.1.5",
+      "name": "xunit.runner.visualstudio",
+      "version": "3.1.5",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/xunit.runner.visualstudio@3.1.5",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b4a8bb7524f03f89b99bd7973ccd8899ee0a9fbc4d7f8c78cd3f6c74b3bf1b88595674024623135a8499a88fe961355e236ee83cfa8704a608fc38c9f46b1880"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "Microsoft.CodeCoverage@17.14.1",
+      "name": "Microsoft.CodeCoverage",
+      "version": "17.14.1",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.CodeCoverage@17.14.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a664eb85f148a299731556e157052ab93fbbec26c61fe878ff7981a5d988958b418bd9c007e90a23a74ddc0fe75780c58b7c0b2f1fc194720f2be3246d0e93a6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "Microsoft.TestPlatform.ObjectModel@17.14.1",
+      "name": "Microsoft.TestPlatform.ObjectModel",
+      "version": "17.14.1",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.TestPlatform.ObjectModel@17.14.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c533f55ba322e925a6bb17776be8e3f46f54a02f39d161b0654a6cd566a1f6bd59c605e17497e3d50a832c99058c70c2bcde36a832f63ece4a8d0616514d3371"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "Microsoft.TestPlatform.TestHost@17.14.1",
+      "name": "Microsoft.TestPlatform.TestHost",
+      "version": "17.14.1",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.TestPlatform.TestHost@17.14.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "77bf0b3f318a909c2c257010c2c6c927b2c4ec3d7007eac0ca11c701a38317e443490d0d80c8c3164480d438f0d7c56bc4eefa1a52808d152197e1fc34bf19f9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "Newtonsoft.Json@13.0.3",
+      "name": "Newtonsoft.Json",
+      "version": "13.0.3",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/Newtonsoft.Json@13.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1eb0b9057765d3420ff73795fb467ce3c4163c0a02afd3f76c311982e23e8242dc04a00ec62c7fb4b1000070be52f0cd3efe1ad9dd7c94e45e1cc39a80f6becd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xunit.abstractions@2.0.3",
+      "name": "xunit.abstractions",
+      "version": "2.0.3",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/xunit.abstractions@2.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a68b7523860ec655a321be639b0bef40d6d3ad9de5250fa35069068d613784414cd25e603a70564be1f7aac7b1ebcb3970ee7683ee38be91b3840b7ee36bf02a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xunit.analyzers@1.18.0",
+      "name": "xunit.analyzers",
+      "version": "1.18.0",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/xunit.analyzers@1.18.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3ad14c1cdf32a887183fdc1c548809aead3501f4f18a38c0a950f2fd6790552cab0c2d51cc159e40fced2f8f43376b325d16a1f136277ef934df9b3b2fde4465"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xunit.assert@2.9.3",
+      "name": "xunit.assert",
+      "version": "2.9.3",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/xunit.assert@2.9.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fcaab6f1f084ecc8ce578d982d5440273445d16984aac99f966d1c7e93231adcd0da5479998563d7f8b463cb8300e2dcce42f7fe302baf07a17cc0f462880c00"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xunit.core@2.9.3",
+      "name": "xunit.core",
+      "version": "2.9.3",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/xunit.core@2.9.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "062004bea1afca67b5f70134c1329d0031fe365a18aa292253499c9e688dc97685f47c87984eacaffdc30b9be706482c59a13ac8fc96b332923d202959d45579"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xunit.extensibility.core@2.9.3",
+      "name": "xunit.extensibility.core",
+      "version": "2.9.3",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/xunit.extensibility.core@2.9.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "91fdec8b46139f66bc27c79935bfb3169c1fa32bc8ad0ee2bcd939658039cae624d5b12d31ee03c49d8217faac4609849c3afb3275b59b1ca505a1d3678a84ac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xunit.extensibility.execution@2.9.3",
+      "name": "xunit.extensibility.execution",
+      "version": "2.9.3",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/xunit.extensibility.execution@2.9.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c8c6fabcc112952ac4dd67e3ed5e9c8d0dd2e135dd5e946a61e344237cec5f7d6e4ec18c263130ea80f9179bb57079cca6d8e11040a79994ac3f107a0a16470d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "BouncyCastle.Cryptography@2.7.0",
+      "name": "BouncyCastle.Cryptography",
+      "version": "2.7.0",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/BouncyCastle.Cryptography@2.7.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "53ed7675ff141161e0062d386157ff2e08b6772dd222d94862f1e38c455afc19e00902330c20d1064e740c307209f0ef49b7b9a51345af76fb52b54ada431c2f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "FluentFTP@55.1.0",
+      "name": "FluentFTP",
+      "version": "55.1.0",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/FluentFTP@55.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "45703a5846b3889892b7f96b3b16e9c5f90ec9363561a7908822b3b15a1043113072823476da13cc68aa4b8ee6aeaab7cc1b844ccc1a56323b14b4c27090bcd3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "Microsoft.Extensions.DependencyInjection.Abstractions@8.0.2",
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "version": "8.0.2",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@8.0.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "de213b505ecc4240afd5cc7309a873f98fe0b906d3aa27b2c726962a1ad13bdd62b48f5c38a3bbe8e1de4036a1a86e0c996e6e9abdc2702bc698af769563656e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "Microsoft.Extensions.Logging.Abstractions@8.0.3",
+      "name": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "8.0.3",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@8.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "74bd10193a13c608112cc618e19617e4033005bf9bc9005dff974c899134ecdbfbde8e88e40adedc2ede41387b2b6f80e1cb743d52124abed364035b88d6f6c9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "SSH.NET@2026.0.0",
+      "name": "SSH.NET",
+      "version": "2026.0.0",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/SSH.NET@2026.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "62ef5d8ab3eaf25de869ab74f8e43b2b49d47f9326625b6989ae541aab00a531b8cd33ef042d5cc5b3670b73444628f6e9d5124f403711fd507474a7e40adb59"
+        }
+      ],
+      "properties": [
+        {
+          "name": "jetfxp:scope",
+          "value": "test/optional original-client adapter harness; not shipped in Windows app"
+        }
+      ]
+    }
+  ]
+}
